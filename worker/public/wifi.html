@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=20261125-views">
+<link rel="stylesheet" href="rooms.css?v=20261126-jump">
 <style>
   .lt { width: 100%; border-collapse: collapse; margin: 11px 0 0; font-size: 13px; }
   .lt th { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
@@ -46,7 +47,7 @@
 </style>
 <link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
 </head>
-<body data-tone="shopping">
+<body data-tone="shopping" data-room="WiFi">
 <header class="nav"></header>
 <script src="nav.js?v=20261125-views"></script>
 
@@ -66,6 +67,7 @@
     <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)">Ping wasn't on the screenshot. If calls or games ever stutter, check it under <b>View results history</b> in Speedtest, or run waveform.com/tools/bufferbloat.</p>
   </div>
 
+  <nav class="jump" id="jump" aria-label="Jump to item"></nav>
   <div id="wifi-inventory" class="panel"></div>
   <!-- ===================== WIFI ===================== -->
   <div class="sec" style="margin-top:28px"><h2>🛜 How we chose (for reference)</h2>
@@ -154,5 +156,6 @@
 
 <script src="nest.js?v=20261112c"></script>
 <script src="room-data.js"></script><script src="item-status.js"></script><script src="item-surfaces.js"></script>
+<script src="room-jump.js?v=20261126-jump"></script>
 </body>
 </html>

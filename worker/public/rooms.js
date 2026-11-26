@@ -111,10 +111,6 @@
     group.innerHTML=`<h2 class="status-label status-${key}">${label} <span class="status-count"></span></h2><div class="status-items"></div><p class="status-empty">Nothing here yet.</p>`;
     needRoot.append(group); return group;
   });
-  const jump=document.getElementById('jump');
-  jump.setAttribute('aria-label','Filter by status');
-  jump.innerHTML=[['all','All'],...NEST_ITEMS.statuses].map(([k,l])=>`<button type="button" class="status-${k}" data-filter="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
-  let filter='all';
   function regroup() {
     for (const card of cards) {
       const item=roomItems.find(x=>x.id===card.dataset.item), status=NEST_ITEMS.status(item);
@@ -123,7 +119,6 @@
       let badge=card.querySelector(':scope > .item-status');
       if(!badge) { badge=document.createElement('div'); card.prepend(badge); }
       badge.className='item-status status-label status-'+status; badge.textContent=NEST_ITEMS.label(status)+(item.ref?' · reference only, counted in '+item.source.room:'');
-      card.hidden=!!item.ref&&filter!=='all'&&filter!==status;
       const opts=card.querySelector('.opts');
       if(opts) {
         let rejected=card.querySelector('.rejected');
@@ -143,12 +138,10 @@
       const count=group.querySelector('.status-items').children.length;
       group.querySelector('.status-count').textContent='· '+count;
       group.querySelector('.status-empty').hidden=!!count;
-      group.hidden=filter!=='all' && filter!==group.dataset.status;
     }
     const summary=NEST_ITEMS.summary(ROOM);
     document.getElementById('hero').innerHTML=`<div class="lbl">${esc(ROOM)} · still to spend</div><div class="big">~${NEST_ITEMS.money(summary.toGo)} <small>to go</small></div><div class="bigsub">Estimate from recommended options. ${summary.unpriced} unpriced; conditional items included. ${NEST_ITEMS.money(summary.spent)} bought (known prices).</div>`;
   }
-  jump.addEventListener('click',e=>{ const b=e.target.closest('[data-filter]'); if(!b)return;filter=b.dataset.filter;jump.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));regroup(); });
   window.addEventListener('nest:choices',regroup); window.addEventListener('nest:sync',regroup);
   regroup();
 
@@ -245,8 +238,4 @@
     else if (b.dataset.skip) go('skip:' + b.dataset.skip, "✕ Don't need: " + b.dataset.skip, b);
   });
 
-  const nav = document.querySelector('.nav');
-  const setNav = () => document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');
-  setNav(); window.addEventListener('resize', setNav);
-  if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t) setTimeout(()=>t.scrollIntoView(),50); }
 })();

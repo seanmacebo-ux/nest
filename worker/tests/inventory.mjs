@@ -92,3 +92,76 @@ console.log('Inventory regressions passed: legacy choice migration, Top picks, p
 for(const room of [null,...new Set(canonical.map(x=>x.room))])console.log(JSON.stringify({room:room||'All',...M.summary(room)}));
 
 for(const [key] of M.statuses)console.log(JSON.stringify({status:key,...M.totals(canonical.filter(x=>M.status(x)===key))}));
+
+// Execute the real navigation controller offline with the canonical inventory.
+for (const room of [...new Set(M.items.map(it=>it.room))]) {
+  const events={}, ids=new Map(), styles={}, roomItems=M.forRoom(room);
+  class Node {
+    constructor() { this.children=[];this.dataset={};this.attrs={};this.hidden=false;this.offsetHeight=64;this.scrollLeft=0;this.top=200;this.classList={toggle:(k,v)=>{this[k]=v;}}; }
+    set innerHTML(html) {
+      this.html=html;
+      this.children=[...html.matchAll(/data-filter="([^"]+)"/g)].map(m=>{const n=new Node();n.dataset.filter=m[1];return n;});
+    }
+    get innerHTML() {return this.html;}
+    set href(value) {this.hash=value;}
+    set id(value) {this._id=value;ids.set(value,this);}
+    get id() {return this._id;}
+    setAttribute(k,v) {this.attrs[k]=String(v);}
+    removeAttribute(k) {delete this.attrs[k];}
+    append(...nodes) {for(const n of nodes){this.children=this.children.filter(x=>x!==n);this.children.push(n);}}
+    before(n) {this.beforeNode=n;}
+    addEventListener(k,fn) {this[k]=fn;}
+    querySelectorAll() {return this.children;}
+    querySelector(selector) {
+      if(selector==='.ic')return {textContent:'📦'};
+      return null;
+    }
+    getBoundingClientRect() {return {top:this.top,left:0,right:390,width:390};}
+    scrollTo(args) {this.scrolled=args;}
+    scrollIntoView(args) {this.scrolled=args;}
+  }
+  const jump=new Node(), nav=new Node(), groups=M.statuses.map(([key])=>{const n=new Node();n.dataset.status=key;return n;});
+  const cards=roomItems.map((it,i)=>{const n=new Node();n.dataset.item=it.id;n.id=M.slug(it.name);n.top=200+i*500;return n;});
+  const doc={body:{dataset:{room}},documentElement:{style:{setProperty:(k,v)=>styles[k]=v}},
+    createElement:()=>new Node(),getElementById:id=>id==='jump'?jump:ids.get(id),
+    querySelector:()=>nav,querySelectorAll:s=>s==='[data-item]'?cards:groups};
+  const sandbox={document:doc,NEST_ITEMS:M,window:{addEventListener:(k,fn)=>events[k]=fn},
+    matchMedia:()=>({matches:false}),requestAnimationFrame:fn=>{fn();return 1;},
+    ResizeObserver:class {observe(){}},history:{replaceState:(_,__,hash)=>sandbox.location.hash=hash},location:{hash:''}};
+  vm.runInNewContext(read('room-jump.js'),sandbox);
+  assert.equal(jump.children.length,roomItems.length,room);
+  assert.equal(styles['--navh'],'64px');assert.equal(styles['--jumph'],'64px');
+  const filters=jump.beforeNode;
+  for(const status of ['need','considering','bought','all']) {
+    const button=filters.children.find(n=>n.dataset.filter===status);
+    filters.click({target:{closest:()=>button}});
+    for(const [i,it] of roomItems.entries()) {
+      const chip=jump.children[i],expected=M.status(it);
+      assert.equal(chip.dataset.status,expected);
+      assert.equal(chip.hidden,status!=='all'&&status!==expected);
+      assert.equal(cards[i].hidden,chip.hidden);
+      assert.ok(ids.has(chip.hash.slice(1)),it.name);
+      assert.equal(chip.children[1].textContent,it.name.split(/[,(]/)[0].trim());
+      assert.equal(chip.children[2].className,'jump-dot');
+    }
+  }
+  const last=jump.children.at(-1);
+  jump.click({target:{closest:()=>last},preventDefault(){}});
+  assert.equal(last.attrs['aria-current'],'location');
+  assert.equal(ids.get(last.hash.slice(1)).scrolled.behavior,'smooth');
+  assert.equal(sandbox.location.hash,last.hash);
+  cards[0].top=100;events.scroll();
+  assert.equal(jump.children[0].attrs['aria-current'],'location');
+  if(room==='WiFi') {
+    ticks['w-cancel']=1;events['nest:sync']();
+    assert.equal(jump.children.find(a=>a.hash==='#cancel-mweb').dataset.status,'bought');
+    delete ticks['w-cancel'];events['nest:sync']();
+    assert.equal(jump.children.find(a=>a.hash==='#cancel-mweb').dataset.status,'need');
+  }
+  if(room==='Water') {
+    choices[M.optionKey(ref.source,ref.source.o[0])]={status:'bought',paid:true};events['nest:choices']();
+    assert.equal(jump.children.find(a=>a.hash==='#'+M.slug(ref.name)).dataset.status,'bought');
+    delete choices[M.optionKey(ref.source,ref.source.o[0])];
+  }
+}
+console.log('Room navigation checks passed: seven rooms, per-item anchors/dots, status filters, bought/reference items, synced WiFi ticks, anchor clicks, offsets, and scroll-spy.');

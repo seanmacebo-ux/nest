@@ -118,14 +118,14 @@ try {
     if(['index','office','skin','lounge'].includes(path)) await page.screenshot({path:screenshotDir+'/'+(process.env.NEST_BASE_URL?'after-':'local-')+(path==='index'?'home':path)+'.png'});
     if(path==='water') {
       const positions=await page.evaluate(()=>{
-        const r=document.querySelector('.water-research').getBoundingClientRect(), j=document.querySelector('#jump').getBoundingClientRect();
+        const r=document.querySelector('.water-research').getBoundingClientRect(), j=document.querySelector('.room-filters').getBoundingClientRect();
         return {researchBottom:r.bottom,filterTop:j.top,font:parseFloat(getComputedStyle(document.querySelector('.water-research p')).fontSize)};
       });
       assert.ok(positions.filterTop>=positions.researchBottom+24,'Water research clears filters');
       assert.ok(positions.font>=16,'Readable Water intro');
       await page.screenshot({path:screenshotDir+'/water.png'});
       await page.locator('.room-item').first().scrollIntoViewIfNeeded();
-      assert.ok(await page.locator('#jump').evaluate(e=>getComputedStyle(e).backgroundColor!== 'rgba(0, 0, 0, 0)'),'Sticky filter has an opaque background');
+      assert.ok(await page.locator('#jump').evaluate(e=>getComputedStyle(e).backgroundColor!== 'rgba(0, 0, 0, 0)'),'Sticky item bar has an opaque background');
       await page.screenshot({path:screenshotDir+'/water-options.png'});
       await page.evaluate(()=>scrollTo(0,0));
     }

@@ -126,8 +126,8 @@
   .rooms a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
   /* --- 14 Nov: same layout as the Medical aid page (sticky pill bar + hero card) --- */
-  :root { --navh: 60px; }
-  [id] { scroll-margin-top: calc(var(--navh) + 64px); }
+  :root { --navh: 60px; --jumph: 69px; }
+  [id] { scroll-margin-top: calc(var(--navh) + var(--jumph) + 16px); }
   .lbl { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
   .jump { position: sticky; top: var(--navh); z-index: 15; margin: 22px calc(-1 * clamp(16px,4vw,40px)) 0; padding: 10px clamp(16px,4vw,40px);
     background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
@@ -251,9 +251,23 @@
 .water-research p { margin: 0; color: var(--ink-soft); font-size: 16px; line-height: 1.6; }
 .water-research a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--tone); }
 .water-help { font-size: 14px; line-height: 1.5; color: var(--ink-soft); margin: 0 0 12px; }
-[data-room="Water"] #jump { top: calc(var(--topbar-h) + env(safe-area-inset-top)); margin-top: 0; margin-bottom: 24px; background: var(--ground); backdrop-filter: none; gap: 6px; }
-[data-room="Water"] #jump button { min-height: 48px; font-size: 14px; padding: 8px 12px; }
+[data-room="Water"] #jump { top: var(--navh); margin-top: 0; margin-bottom: 24px; background: var(--ground); backdrop-filter: none; gap: 6px; }
+
 [data-room="Water"] .sec > p { font-size: 16px; line-height: 1.65; margin-top: 12px; }
 [data-room="Water"] .sec .isub { display: block; font-size: 14px; margin-bottom: 12px; }
 
 .top-pick { display:inline-block; margin:6px 8px; padding:4px 8px; border:1px solid var(--line); border-radius:var(--r-pill); color:var(--ink-soft); font-size:12px; }
+
+/* Only the item anchors stick; status filters leave with the page header. */
+.room-filters { display:flex; flex-wrap:wrap; gap:4px; margin:18px 0 8px; }
+.room-filters button { min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:var(--r-pill); background:var(--surface); color:var(--ink-soft); font:inherit; font-size:12px; cursor:pointer; }
+.room-filters button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:var(--surface); }
+#jump { margin-top:0; gap:8px; background:var(--ground); overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image:linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
+#jump a { gap:6px; white-space:nowrap; min-height:44px; }
+#jump a.on { background:var(--surface-2); border-color:var(--accent); color:var(--ink); box-shadow:inset 0 -2px var(--accent); }
+#jump .jump-dot { width:7px; height:7px; flex:none; border-radius:50%; background:var(--car-ink); }
+#jump [data-status="considering"] .jump-dot { background:var(--consider, var(--amber)); }
+#jump [data-status="bought"] .jump-dot { background:var(--bought, var(--good)); }
+#jump a:focus-visible, .room-filters button:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }

@@ -77,6 +77,59 @@ try {
     assert.equal(await sean.locator('.dectray').count(),0);
     assert.equal(await sean.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
   }
+  // Every room, including WiFi, has real item anchors and a separate static filter row.
+  for (const room of ['lounge','bedroom','kitchen','bathroom','office','water','wifi']) {
+    await sean.goto(base+'/'+room+'.html',{waitUntil:'domcontentloaded'});
+    await sean.waitForFunction(()=>NEST._ready);
+    const state=await sean.evaluate(()=>({
+      expected:NEST_ITEMS.forRoom(document.body.dataset.room).length,
+      anchors:[...document.querySelectorAll('#jump a')].map(a=>({
+        target:!!document.getElementById(a.hash.slice(1)),height:a.getBoundingClientRect().height,
+        dot:!!a.querySelector('.jump-dot'),label:a.getAttribute('aria-label')})),
+      sticky:getComputedStyle(document.querySelector('#jump')).position,
+      filter:getComputedStyle(document.querySelector('.room-filters')).position
+    }));
+    assert.equal(state.anchors.length,state.expected,room);
+    assert.ok(state.anchors.every(a=>a.target&&a.height>=44&&a.dot&&a.label),room);
+    assert.equal(state.sticky,'sticky');assert.equal(state.filter,'static');
+    assert.equal(await sean.locator('#jump button').count(),0);
+    for(const status of ['need','considering','bought','all']) {
+      await sean.locator('[data-filter='+status+']').click();
+      const visible=await sean.evaluate(()=>({
+        chips:[...document.querySelectorAll('#jump a')].filter(a=>!a.hidden).map(a=>a.hash.slice(1)),
+        cards:[...document.querySelectorAll('[data-item]')].filter(c=>!c.hidden).map(c=>c.id||c.querySelector('[id]').id),
+        statuses:[...document.querySelectorAll('#jump a')].filter(a=>!a.hidden).map(a=>a.dataset.status)
+      }));
+      assert.deepEqual(visible.chips,visible.cards,room+' '+status);
+      if(status!=='all')assert.ok(visible.statuses.every(s=>s===status));
+    }
+    const last=sean.locator('#jump a').last();
+    await last.click();
+    const id=(await last.getAttribute('href')).slice(1);
+    await sean.waitForFunction(id=>{
+      const t=document.getElementById(id).getBoundingClientRect().top;
+      const j=document.querySelector('#jump').getBoundingClientRect();
+      return t>=j.bottom&&t<=j.bottom+24;
+    },id);
+    assert.equal(await last.getAttribute('aria-current'),'location');
+    // A manual scroll changes the highlighted chip and reveals it horizontally.
+    const firstId=(await sean.locator('#jump a').first().getAttribute('href')).slice(1);
+    await sean.evaluate(id=>document.getElementById(id).scrollIntoView({behavior:'instant'}),firstId);
+    await sean.waitForFunction(()=>document.querySelector('#jump a').getAttribute('aria-current')==='location');
+    await sean.waitForFunction(()=>{
+      const a=document.querySelector('#jump a').getBoundingClientRect(),j=document.querySelector('#jump').getBoundingClientRect();
+      return a.left>=j.left&&a.right<=j.right;
+    });
+    assert.equal(await sean.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    if(room==='wifi') {
+      await sean.locator('[data-filter=need]').click();
+      await sean.locator('[data-tick=w-cancel]').click();
+      await sean.waitForFunction(()=>document.querySelector('#jump a[href="#cancel-mweb"]').dataset.status==='bought');
+      assert.equal(await sean.locator('#jump a[href="#cancel-mweb"]').isVisible(),false);
+      await sean.locator('[data-tick=w-cancel]').click();
+      await sean.waitForFunction(()=>!document.querySelector('#jump a[href="#cancel-mweb"]').hidden);
+    }
+  }
   for(const name of ['rooms','office','lounge','decided']) {
     await sean.goto(base+'/'+name+'.html',{waitUntil:'domcontentloaded'});
     await sean.waitForFunction(()=>NEST._ready);
