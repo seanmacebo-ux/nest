@@ -30,7 +30,28 @@ for(const room of ['lounge','bedroom','kitchen','bathroom','office','water']) {
   function verify() {
     assert.equal(d.querySelectorAll('[data-dk]').length,expected,room+' options conserved');
     assert.equal(new Set([...d.querySelectorAll('[data-dk]')].map(e=>e.dataset.dk)).size,expected);
-    assert.equal(d.querySelectorAll('[data-item]').length,items.length,'One canonical item');
+    assert.equal(d.querySelectorAll('.room-item').length,items.length,'One section per item, including mixed statuses');
+    assert.equal(d.querySelectorAll('[data-fragment]').length,0,'No split item sections');
+    const rendered=[...d.querySelectorAll('[data-item]')];
+    assert.deepEqual(rendered.map(c=>c.dataset.item).sort(),Array.from(items,it=>it.id).sort(),'Each item id appears exactly once');
+    const counts=M.summary(d.body.dataset.room).counts;
+    for(const [status] of M.statuses) {
+      const group=d.querySelector('.status-group[data-status='+status+']');
+      assert.equal(group.querySelector('.status-count').textContent,'· '+counts[status],'Header count matches shared room summary');
+      assert.equal([...group.querySelectorAll('[data-item]')].filter(c=>!items.find(it=>it.id===c.dataset.item).ref).length,counts[status],'Section counts owned items; references are counted in their source room');
+    }
+    for(const card of rendered) {
+      const it=items.find(it=>it.id===card.dataset.item), status=M.status(it);
+      assert.equal(card.closest('.status-group').dataset.status,status,'Item in its projected status section');
+      const chip=[...d.querySelectorAll('#jump a')].find(a=>a.hash.slice(1)===M.slug(it.name));
+      assert.equal(chip.dataset.status,status,'Chip dot uses item status');
+      assert.equal(chip.querySelector('.jump-name').textContent,card.querySelector('.item-name, .bl b').textContent.replace(/:$/,''),'Chip and heading share a name');
+      if(!it.o?.length)continue;
+      const active=Array.from(it.o).filter(o=>M.optionStatus(it,o)!=='reject');
+      active.sort((a,b)=>(a.pick?0:M.optionStatus(it,a)==='considering'?1:2)-(b.pick?0:M.optionStatus(it,b)==='considering'?1:2));
+      assert.deepEqual([...card.querySelectorAll(':scope > .opts > [data-dk]')].map(o=>o.dataset.dk),active.map(o=>M.optionKey(it,o)),'Top pick, considering, then remaining options');
+      assert.equal(!!card.querySelector('[data-cmp]:not([hidden])'),active.length>=2,'Compare requires two non-rejected options');
+    }
     assert.equal(d.querySelectorAll('#jump a').length,items.length,'One navigation link per item');
     assert.equal(d.querySelectorAll('.item-status').length,0,'No repeated item status');
     const ids=[...d.querySelectorAll('[id]')].map(e=>e.id);
@@ -40,8 +61,18 @@ for(const room of ['lounge','bedroom','kitchen','bathroom','office','water']) {
       const o=it.o.find(o=>M.optionKey(it,o)===opt.dataset.dk), status=M.optionStatus(it,o);
       assert.equal(opt.querySelectorAll('.status-label').length,1,'One option status');
       assert.equal(opt.querySelector('.option-status').textContent,status==='reject'?'✕ Rejected':M.label(status));
-      if(status!=='reject')assert.equal(opt.closest('.status-group').dataset.status,status,'Option in matching section');
+      assert.equal(opt.closest('[data-item]').dataset.item,it.id,'Option stays with its item');
+      assert.equal(!!opt.closest('.rejected'),status==='reject','Only rejected options tucked away');
       assert.equal(opt.classList.contains('is-consider'),status==='considering','Decision paint agrees');
+    }
+    for(const filter of ['need','considering','bought','all']) {
+      d.querySelector('[data-filter='+filter+']').click();
+      for(const card of rendered) {
+        const it=items.find(it=>it.id===card.dataset.item), hidden=filter!=='all'&&M.status(it)!==filter;
+        assert.equal(card.hidden,hidden,'Filter uses item status');
+        const chip=[...d.querySelectorAll('#jump a')].find(a=>a.hash.slice(1)===M.slug(it.name));
+        assert.equal(chip.hidden,hidden,'Chip filter agrees with item');
+      }
     }
     const bought=d.querySelector('.status-group[data-status=bought]');
     assert.equal(bought.hidden,bought.dataset.empty==='true','Empty Bought hidden');
@@ -66,15 +97,19 @@ for(const room of ['lounge','bedroom','kitchen','bathroom','office','water']) {
   choices[M.optionKey(it,options[0])]='consider';change();
   d.querySelector('[data-filter=need]').click();
   const link=[...d.querySelectorAll('#jump a')].find(a=>a.textContent.includes(it.name.split(/[,(]/)[0].trim()));
-  assert.equal(link.hidden,false,'Need filter exposes mixed item');
-  assert.equal(d.getElementById(link.hash.slice(1)).closest('.status-group').dataset.status,'need');
+  assert.equal(link.hidden,true,'Need filter hides a considering item, including its Need options');
+  assert.equal(d.getElementById(link.hash.slice(1)).closest('.status-group').dataset.status,'considering');
+  d.querySelector('[data-filter=considering]').click();
+  assert.equal(link.hidden,false,'Considering filter exposes the whole item');
   d.querySelector('[data-filter=all]').click();
   choices[M.optionKey(it,options[1])]={status:'decided',paid:true};change();
   for(const o of options)choices[M.optionKey(it,o)]='reject';change();
+  choices[M.optionKey(it,options[0])]='';change();
   for(const o of options)choices[M.optionKey(it,o)]='';change();
   // Use actual Consider and undo handlers, rather than just injecting choices.
   const option=[...d.querySelectorAll('[data-dk]')].find(e=>e.dataset.dk===M.optionKey(it,options[0]));
   option.querySelector('[data-dv=consider]').click();verify();
+  assert.equal(option.querySelector('[data-dv=consider]').textContent,'Considering ✓ (tap to undo)');
   option.querySelector('[data-dv=consider]').click();verify();
   w.dispatchEvent(new w.Event('nest:sync'));verify();
   dom.window.close();

@@ -40,8 +40,6 @@
   function schedule() { if (!frame) frame = requestAnimationFrame(spy); }
   function refresh() {
     const cards = [...document.querySelectorAll('[data-item]')];
-    const fragments = [...document.querySelectorAll('[data-fragment]')];
-    for (const part of fragments) part.hidden = filter !== 'all' && part.dataset.status !== filter;
     // DOM order follows the status groups, including purchased and reference cards.
     for (const card of cards) {
       const item = items.find(it => it.id === card.dataset.item);
@@ -56,16 +54,16 @@
           const row = document.createElement('div'); row.innerHTML = item.boughtHTML;
           icon.textContent = row.querySelector('.ic').textContent;
         } else icon.textContent = item.ic;
-        const label = document.createElement('span'); label.textContent = item.name.split(/[,(]/)[0].trim();
+        const label = document.createElement('span'); label.className = 'jump-name';
+        label.textContent = card.querySelector('.item-name, .bl b')?.textContent.replace(/:$/, '') || item.name;
         const dot = document.createElement('span'); dot.className = 'jump-dot'; dot.setAttribute('aria-hidden', 'true');
         a.append(icon, label, dot); links.set(item.id, a);
       }
       a.dataset.status = status;
-      a.setAttribute('aria-label', item.name + ': ' + M.label(status));
+      a.setAttribute('aria-label', a.querySelector('.jump-name').textContent + ': ' + M.label(status));
       card.hidden = filter !== 'all' && status !== filter;
-      const visiblePart = card.hidden && fragments.find(part => part.dataset.fragment === item.id && !part.hidden);
-      a.hidden = card.hidden && !visiblePart;
-      a.href = '#' + (visiblePart ? visiblePart.querySelector('[id]').id : id);
+      a.hidden = card.hidden;
+      a.href = '#' + id;
       jump.append(a);
     }
     for (const group of document.querySelectorAll('.status-group'))

@@ -91,7 +91,7 @@
   const itemHTML = it => {
     const n = (it.o || []).length;
     const sub = [n ? n + ' option' + (n > 1 ? 's' : '') : '', it.price ? esc(it.price) : '', it.sub ? esc(it.sub) : ''].filter(Boolean).join(' · ');
-    return `<article class="room-item" data-item="${esc(NEST_ITEMS.id(ROOM,it.name))}"><div class="sec" id="${slug(short(it.name))}"><h2>${iconOf(it)} ${esc(it.name)}</h2>${it.o?.some(o=>o.pick)?'<span class="top-pick">⭐ Top pick</span>':''}
+    return `<article class="room-item" data-item="${esc(NEST_ITEMS.id(ROOM,it.name))}"><div class="sec" id="${slug(short(it.name))}"><h2>${iconOf(it)} <span class="item-name">${esc(short(it.name))}</span></h2>${it.o?.some(o=>o.pick)?'<span class="top-pick">⭐ Top pick</span>':''}
       ${it.conditional ? '<p class="conditional-tag">Only if needed</p>' : ''}${sub ? `<p class="isub">${sub}</p>` : ''}${it.note ? `<p class="item-note">${it.note}</p>` : !n ? `<p class="item-note">No options picked yet.</p>` : ''}</div>
       ${n ? `<div class="opts">${it.o.map(o => optHTML(it, o)).join('')}</div>` : ''}
       <div class="iacts">${n > 1 ? `<button type="button" class="cmpb" data-cmp="${esc(it.name)}">⚖️ Compare side by side</button>` : ''}${n ? '' : `<button type="button" data-done="${esc(it.name)}">🧾 Mark Bought</button>`}<button type="button" data-more="${esc(it.srcName || it.name)}">🔎 Find options</button><button type="button" data-skip="${esc(it.name)}">✕ Don't need it</button></div></article>`;
@@ -110,7 +110,6 @@
     needRoot.append(group); return group;
   });
   // Keep option nodes (and their decision controls) intact as choices change.
-  const parts = new Map(cards.map(card => [card, new Map()]));
   function regroup() {
     for (const card of cards) {
       const item=roomItems.find(x=>x.id===card.dataset.item), status=NEST_ITEMS.status(item);
@@ -123,52 +122,39 @@
       }
       const opts=card.querySelector('.opts');
       if(opts) {
-        const fragments=parts.get(card);
-        // Collect before detaching fragments so no option is lost on regroup.
-        const options=[...card.querySelectorAll('[data-dk]'), ...[...fragments.values()].flatMap(part=>[...part.querySelectorAll('[data-dk]')])];
-        for(const part of fragments.values()) part.remove();
+        const options=item.o.map(o=>({
+          node:[...card.querySelectorAll('[data-dk]')].find(opt=>opt.dataset.dk===NEST_ITEMS.optionKey(item,o)),
+          status:NEST_ITEMS.optionStatus(item,o),
+          rank:o.pick?0:NEST_ITEMS.optionStatus(item,o)==='considering'?1:2
+        })).sort((a,b)=>a.rank-b.rank);
         let rejected=card.querySelector('.rejected');
         if(!rejected) { rejected=document.createElement('details'); rejected.className='rejected'; rejected.innerHTML='<summary>Rejected</summary><div class="opts"></div>'; opts.after(rejected); }
-        for(const opt of options) {
-          const os=NEST_ITEMS.optionStatus(item,item.o.find(o=>NEST_ITEMS.optionKey(item,o)===opt.dataset.dk));
-          let target=opts;
-          if(os==='reject') target=rejected.querySelector('.opts');
-          else if(os!==status) {
-            let part=fragments.get(os);
-            if(!part) {
-              part=card.cloneNode(true);
-              part.removeAttribute('data-item'); part.dataset.fragment=item.id; part.dataset.status=os;
-              part.querySelector('.sec').id=slug(short(item.name))+'-'+os;
-              part.querySelectorAll('[data-dk], .rejected').forEach(el=>el.remove());
-              fragments.set(os,part);
-            }
-            groups.find(g=>g.dataset.status===os).querySelector('.status-items').append(part);
-            target=part.querySelector('.opts');
-          }
-          target.append(opt);
+        for(const {node:opt,status:os} of options) {
+          (os==='reject'?rejected.querySelector('.opts'):opts).append(opt);
           let tag=opt.querySelector('.option-status');
           if(!tag) { tag=document.createElement('div'); opt.prepend(tag); }
           tag.className='option-status status-label status-'+os; tag.textContent=os==='reject'?'✕ Rejected':NEST_ITEMS.label(os);
         }
-        for(const part of [card,...fragments.values()]) {
-          const count=part.querySelector('.opts').children.length;
-          const sub=part.querySelector('.isub');
-          sub.textContent=sub.textContent.replace(/^\d+ options?/,count+' option'+(count===1?'':'s'));
-          const top=part.querySelector('.top-pick');
-          if(top) top.hidden=!part.querySelector('.opts > .pick');
-        }
+        const activeCount=opts.children.length;
+        const sub=card.querySelector('.isub');
+        sub.textContent=sub.textContent.replace(/^\d+ options?/,activeCount+' option'+(activeCount===1?'':'s'));
+        const top=card.querySelector('.top-pick');
+        if(top) top.hidden=!opts.querySelector('.pick');
+        const compare=card.querySelector('[data-cmp]');
+        if(compare) compare.hidden=activeCount<2;
         const count=rejected.querySelectorAll('[data-dk]').length;
         rejected.querySelector('summary').textContent='Rejected · '+count; rejected.hidden=!count;
       }
     }
-    for(const group of groups) {
-      const count=group.querySelector('.status-items').children.length;
-      group.querySelector('.status-count').textContent='· '+count;
-      group.querySelector('.status-empty').hidden=!!count;
-      group.dataset.empty=String(!count);
-      group.hidden=group.dataset.status==='bought'&&!count;
-    }
     const summary=NEST_ITEMS.summary(ROOM);
+    for(const group of groups) {
+      const count=summary.counts[group.dataset.status];
+      group.querySelector('.status-count').textContent='· '+count;
+      const empty=!group.querySelector('.status-items').children.length;
+      group.querySelector('.status-empty').hidden=!empty;
+      group.dataset.empty=String(empty);
+      group.hidden=group.dataset.status==='bought'&&empty;
+    }
     document.getElementById('hero').innerHTML=`<div class="lbl">${esc(ROOM)} · still to spend</div><div class="big">~${NEST_ITEMS.money(summary.toGo)} <small>to go</small></div><div class="bigsub">Recommended + conditional${summary.unpriced ? ` · ${summary.unpriced} unpriced` : ''}. Bought: ${NEST_ITEMS.money(summary.spent)} (known).</div>`;
   }
   window.addEventListener('nest:choices',regroup); window.addEventListener('nest:sync',regroup);

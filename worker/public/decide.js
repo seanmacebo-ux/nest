@@ -37,7 +37,7 @@
       const on = b.dataset.dv === s;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = b.dataset.dv === 'consider' ? (on ? (el.querySelector('.option-status') ? 'Undo consider' : '🤔 Considering') : '🤔 Consider') : (on ? '✕ Rejected · undo' : '✕ Reject');
+      b.textContent = b.dataset.dv === 'consider' ? (on ? (el.querySelector('.option-status') ? 'Considering ✓ (tap to undo)' : '🤔 Considering') : '🤔 Consider') : (on ? '✕ Rejected · undo' : '✕ Reject');
     });
   };
 

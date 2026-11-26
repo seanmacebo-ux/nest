@@ -265,7 +265,8 @@
 #jump { margin-top:0; gap:8px; background:var(--ground); overscroll-behavior-x:contain;
   -webkit-mask-image:linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
   mask-image:linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent); }
-#jump a { gap:6px; white-space:nowrap; min-height:44px; }
+#jump a { gap:6px; white-space:nowrap; min-height:44px; max-width: min(280px, 85vw); }
+#jump .jump-name { min-width:0; overflow:hidden; text-overflow:ellipsis; }
 #jump a.on { background:var(--surface-2); border-color:var(--accent); color:var(--ink); box-shadow:inset 0 -2px var(--accent); }
 #jump .jump-dot { width:7px; height:7px; flex:none; border-radius:50%; background:var(--car-ink); }
 #jump [data-status="considering"] .jump-dot { background:var(--consider, var(--amber)); }
@@ -301,3 +302,6 @@ body[data-room] .conditional-tag { width: fit-content; margin: 4px 0; padding: 3
 body[data-room] .top-pick { margin: 4px 0 0; }
 body[data-room] .wifi-speed { margin-top: 12px; padding: 8px 12px; }
 .wifi-speed > summary { cursor: pointer; min-height: 44px; align-content: center; font-size: 14px; font-weight: 600; }
+
+/* DOM order keeps the top pick before considering alternatives. */
+body[data-room] .opts > .opt { order: 0; }

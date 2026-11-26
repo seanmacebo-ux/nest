@@ -104,7 +104,7 @@ try {
       await sean.locator('[data-filter='+status+']').click();
       const visible=await sean.evaluate(()=>({
         chips:[...document.querySelectorAll('#jump a')].filter(a=>!a.hidden).map(a=>a.hash.slice(1)),
-        cards:[...document.querySelectorAll('[data-item], [data-fragment]')].filter(c=>!c.hidden).map(c=>c.id||c.querySelector('[id]').id)
+        cards:[...document.querySelectorAll('[data-item]')].filter(c=>!c.hidden).map(c=>c.id||c.querySelector('[id]').id)
       }));
       assert.ok(visible.chips.every(id=>visible.cards.includes(id)),room+' '+status);
       assert.equal(new Set(visible.chips).size,visible.chips.length,'One chip per item');
@@ -155,6 +155,8 @@ try {
     });
     inventory.push(...expected.ids);
     assert.equal(await sean.locator('[data-item]').count(),expected.n);
+    assert.equal(await sean.locator('.room-item').count(),expected.n,'One section per item');
+    assert.equal(await sean.locator('[data-fragment]').count(),0,'No duplicate fragments');
     assert.equal(await sean.locator('[data-dk]').count(),expected.options,'No product options lost or duplicated');
     assert.equal(await sean.locator('.status-group').count(),3);
     assert.equal(await sean.locator('.status-group [data-item]').count(),expected.n);
@@ -163,6 +165,8 @@ try {
     for(const status of ['need','considering','bought']) {
       const group=sean.locator('.status-group[data-status='+status+']');
       counts[expected.room][status]=await sean.evaluate(status=>NEST_ITEMS.summary(document.body.dataset.room).counts[status],status);
+      assert.equal(await group.locator('.status-count').textContent(),'· '+counts[expected.room][status]);
+      assert.equal(await group.locator('[data-item]').evaluateAll(cards=>cards.filter(c=>!NEST_ITEMS.forRoom(document.body.dataset.room).find(it=>it.id===c.dataset.item).ref).length),counts[expected.room][status]);
       await sean.locator('[data-filter='+status+']').click();
       const visible=status!=='bought'||await group.getAttribute('data-empty')!=='true';
       assert.equal(await sean.locator('.status-group:visible').count(),visible?1:0);
@@ -170,8 +174,8 @@ try {
     }
     await sean.locator('[data-filter=all]').click();
     assert.equal(await sean.locator('.rejected[open]').count(),0);
-    if(await sean.locator('[data-cmp]').count()) {
-      await sean.locator('[data-cmp]').first().click();
+    if(await sean.locator('[data-cmp]:visible').count()) {
+      await sean.locator('[data-cmp]:visible').first().click();
       assert.equal(await sean.locator('.cmp-ov').isVisible(),true);
       await sean.locator('[data-cmpclose]').click();
     }

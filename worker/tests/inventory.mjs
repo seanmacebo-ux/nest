@@ -119,6 +119,8 @@ for (const room of [...new Set(M.items.map(it=>it.room))]) {
     querySelectorAll() {return this.children;}
     querySelector(selector) {
       if(selector==='.ic')return {textContent:'📦'};
+      if(selector==='.jump-name')return this.children.find(n=>n.className==='jump-name');
+      if(selector==='.item-name, .bl b' && this.heading)return {textContent:this.heading};
       return null;
     }
     getBoundingClientRect() {return {top:this.top,left:0,right:390,width:390};}
@@ -126,10 +128,10 @@ for (const room of [...new Set(M.items.map(it=>it.room))]) {
     scrollIntoView(args) {this.scrolled=args;}
   }
   const jump=new Node(), nav=new Node(), groups=M.statuses.map(([key])=>{const n=new Node();n.dataset.status=key;return n;});
-  const cards=roomItems.map((it,i)=>{const n=new Node();n.dataset.item=it.id;n.id=M.slug(it.name);n.top=200+i*500;return n;});
+  const cards=roomItems.map((it,i)=>{const n=new Node();n.dataset.item=it.id;n.heading=it.name.split(/[,(]/)[0].trim();n.id=M.slug(it.name);n.top=200+i*500;return n;});
   const doc={body:{dataset:{room}},documentElement:{style:{setProperty:(k,v)=>styles[k]=v}},
     createElement:()=>new Node(),getElementById:id=>id==='jump'?jump:ids.get(id),
-    querySelector:()=>nav,querySelectorAll:s=>s==='[data-item]'?cards:s==='[data-fragment]'?[]:groups};
+    querySelector:()=>nav,querySelectorAll:s=>s==='[data-item]'?cards:groups};
   const sandbox={document:doc,NEST_ITEMS:M,window:{addEventListener:(k,fn)=>events[k]=fn},
     matchMedia:()=>({matches:false}),requestAnimationFrame:fn=>{fn();return 1;},
     ResizeObserver:class {observe(){}},history:{replaceState:(_,__,hash)=>sandbox.location.hash=hash},location:{hash:''}};
