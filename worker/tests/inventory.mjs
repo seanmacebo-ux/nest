@@ -128,7 +128,7 @@ for (const room of [...new Set(M.items.map(it=>it.room))]) {
   const cards=roomItems.map((it,i)=>{const n=new Node();n.dataset.item=it.id;n.id=M.slug(it.name);n.top=200+i*500;return n;});
   const doc={body:{dataset:{room}},documentElement:{style:{setProperty:(k,v)=>styles[k]=v}},
     createElement:()=>new Node(),getElementById:id=>id==='jump'?jump:ids.get(id),
-    querySelector:()=>nav,querySelectorAll:s=>s==='[data-item]'?cards:groups};
+    querySelector:()=>nav,querySelectorAll:s=>s==='[data-item]'?cards:s==='[data-fragment]'?[]:groups};
   const sandbox={document:doc,NEST_ITEMS:M,window:{addEventListener:(k,fn)=>events[k]=fn},
     matchMedia:()=>({matches:false}),requestAnimationFrame:fn=>{fn();return 1;},
     ResizeObserver:class {observe(){}},history:{replaceState:(_,__,hash)=>sandbox.location.hash=hash},location:{hash:''}};

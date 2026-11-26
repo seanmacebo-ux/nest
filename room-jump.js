@@ -40,6 +40,8 @@
   function schedule() { if (!frame) frame = requestAnimationFrame(spy); }
   function refresh() {
     const cards = [...document.querySelectorAll('[data-item]')];
+    const fragments = [...document.querySelectorAll('[data-fragment]')];
+    for (const part of fragments) part.hidden = filter !== 'all' && part.dataset.status !== filter;
     // DOM order follows the status groups, including purchased and reference cards.
     for (const card of cards) {
       const item = items.find(it => it.id === card.dataset.item);
@@ -60,11 +62,14 @@
       }
       a.dataset.status = status;
       a.setAttribute('aria-label', item.name + ': ' + M.label(status));
-      a.hidden = card.hidden = filter !== 'all' && status !== filter;
+      card.hidden = filter !== 'all' && status !== filter;
+      const visiblePart = card.hidden && fragments.find(part => part.dataset.fragment === item.id && !part.hidden);
+      a.hidden = card.hidden && !visiblePart;
+      a.href = '#' + (visiblePart ? visiblePart.querySelector('[id]').id : id);
       jump.append(a);
     }
     for (const group of document.querySelectorAll('.status-group'))
-      group.hidden = filter !== 'all' && group.dataset.status !== filter;
+      group.hidden = (filter !== 'all' && group.dataset.status !== filter) || (group.dataset.status === 'bought' && group.dataset.empty === 'true');
     measure(); spy();
   }
   function measure() {

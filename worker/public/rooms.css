@@ -294,6 +294,10 @@ body[data-room] .room-item > .sec .item-note { margin: 6px 0 0; font-size: 14px;
 body[data-room] .room-item .opts { margin-top: 8px; }
 body[data-room] .room-item.panel { padding: 10px 12px; }
 body[data-room] .item-status { margin: 8px 0; }
+/* Room options already render their own projected status label. */
+body[data-room] .opt.is-consider::before,
+body[data-room] .opt.is-reject::before { content: none; display: none; }
+body[data-room] .conditional-tag { width: fit-content; margin: 4px 0; padding: 3px 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--ink-soft); font-size: 12px; }
 body[data-room] .top-pick { margin: 4px 0 0; }
 body[data-room] .wifi-speed { margin-top: 12px; padding: 8px 12px; }
 .wifi-speed > summary { cursor: pointer; min-height: 44px; align-content: center; font-size: 14px; font-weight: 600; }

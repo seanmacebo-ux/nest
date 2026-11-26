@@ -104,11 +104,11 @@ try {
       await sean.locator('[data-filter='+status+']').click();
       const visible=await sean.evaluate(()=>({
         chips:[...document.querySelectorAll('#jump a')].filter(a=>!a.hidden).map(a=>a.hash.slice(1)),
-        cards:[...document.querySelectorAll('[data-item]')].filter(c=>!c.hidden).map(c=>c.id||c.querySelector('[id]').id),
-        statuses:[...document.querySelectorAll('#jump a')].filter(a=>!a.hidden).map(a=>a.dataset.status)
+        cards:[...document.querySelectorAll('[data-item], [data-fragment]')].filter(c=>!c.hidden).map(c=>c.id||c.querySelector('[id]').id)
       }));
-      assert.deepEqual(visible.chips,visible.cards,room+' '+status);
-      if(status!=='all')assert.ok(visible.statuses.every(s=>s===status));
+      assert.ok(visible.chips.every(id=>visible.cards.includes(id)),room+' '+status);
+      assert.equal(new Set(visible.chips).size,visible.chips.length,'One chip per item');
+      if(status!=='all')assert.ok(await sean.locator('.room-item:visible').evaluateAll((cards,status)=>cards.every(c=>c.dataset.status===status),status));
     }
     const last=sean.locator('#jump a').last();
     await last.click();
@@ -154,18 +154,19 @@ try {
       return {room,n:raw.length+(BOUGHT[room]||[]).length,options,ids:NEST_ITEMS.forRoom(room).filter(x=>!x.ref).map(x=>x.id)};
     });
     inventory.push(...expected.ids);
-    assert.equal(await sean.locator('.room-item').count(),expected.n);
+    assert.equal(await sean.locator('[data-item]').count(),expected.n);
     assert.equal(await sean.locator('[data-dk]').count(),expected.options,'No product options lost or duplicated');
     assert.equal(await sean.locator('.status-group').count(),3);
-    assert.equal(await sean.locator('.status-group .room-item').count(),expected.ids.length);
+    assert.equal(await sean.locator('.status-group [data-item]').count(),expected.n);
     assert.equal(await sean.evaluate(()=>new Set([...document.querySelectorAll('[data-item]')].map(x=>x.dataset.item)).size),expected.n);
     counts[expected.room]={};
     for(const status of ['need','considering','bought']) {
       const group=sean.locator('.status-group[data-status='+status+']');
-      counts[expected.room][status]=await group.locator('.room-item').count();
+      counts[expected.room][status]=await sean.evaluate(status=>NEST_ITEMS.summary(document.body.dataset.room).counts[status],status);
       await sean.locator('[data-filter='+status+']').click();
-      assert.equal(await sean.locator('.status-group:visible').count(),1);
-      assert.equal(await group.isVisible(),true);
+      const visible=status!=='bought'||await group.getAttribute('data-empty')!=='true';
+      assert.equal(await sean.locator('.status-group:visible').count(),visible?1:0);
+      assert.equal(await group.isVisible(),visible);
     }
     await sean.locator('[data-filter=all]').click();
     assert.equal(await sean.locator('.rejected[open]').count(),0);

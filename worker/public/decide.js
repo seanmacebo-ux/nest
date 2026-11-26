@@ -17,7 +17,17 @@
   const APP = !/github\.io$/.test(location.hostname) && !!window.NEST;
   const get = k => { if (APP) { const v = NEST._get(k, {}); return v && typeof v === 'object' ? v : {}; } try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
   const put = (k, v) => { if (APP) { NEST._set(k, v); return; } try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  const state = el => NEST.choiceState(get(KEY)[el.dataset.dk] ?? el.dataset.st ?? '');
+  const state = el => {
+    if (el.classList.contains('opt') && window.NEST_ITEMS) {
+      const item = NEST_ITEMS.items.find(it => (it.o || []).some(o => NEST_ITEMS.optionKey(it,o) === el.dataset.dk));
+      const option = item?.o.find(o => NEST_ITEMS.optionKey(item,o) === el.dataset.dk);
+      if (option) {
+        const status = NEST_ITEMS.optionStatus(item,option);
+        return status === 'considering' ? 'consider' : status === 'need' ? '' : status;
+      }
+    }
+    return NEST.choiceState(get(KEY)[el.dataset.dk] ?? el.dataset.st ?? '');
+  };
 
   const paint = el => {
     const s = state(el);
@@ -27,7 +37,7 @@
       const on = b.dataset.dv === s;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = b.dataset.dv === 'consider' ? (on ? '🤔 Considering' : '🤔 Consider') : (on ? '✕ Rejected · undo' : '✕ Reject');
+      b.textContent = b.dataset.dv === 'consider' ? (on ? (el.querySelector('.option-status') ? 'Undo consider' : '🤔 Considering') : '🤔 Consider') : (on ? '✕ Rejected · undo' : '✕ Reject');
     });
   };
 
@@ -37,7 +47,7 @@
         const d = document.createElement('div'); d.className = 'dec'; el.appendChild(d);
       }
       const slot = el.querySelector('.dec');
-      if (state(el) === 'bought') { slot.innerHTML = '<span class="status-label status-bought">🧾 Bought</span>'; paint(el); return; }
+      if (state(el) === 'bought') { slot.innerHTML = el.querySelector('.option-status') ? '' : '<span class="status-label status-bought">🧾 Bought</span>'; paint(el); return; }
       if (!slot.querySelector('button')) slot.innerHTML = '<button type="button" data-dv="consider"></button><button type="button" data-dv="reject"></button>';
       paint(el);
     });

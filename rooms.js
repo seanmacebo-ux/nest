@@ -69,16 +69,17 @@
   const src = [...NEED, ...MAYBE].flatMap(g => g.items.map(it => ({ it, room: g.g })));
   const deref = it => { const s = it.ref && src.find(x => x.it.name === it.ref); return s ? { ...it, o: s.it.o, room: s.room, srcName: s.it.name } : it; };
   const mine = list => list.filter(g => g.g === ROOM).flatMap(g => g.items).map(deref);
-  const need = mine(NEED), maybe = mine(MAYBE);
+  const need = mine(NEED), maybe = mine(MAYBE).map(it => ({...it, conditional: true}));
+  const priceText = p => p === 'Ask for price' ? 'No price listed' : p;
 
   const optHTML = (it, o) => {
     const key = it.name + ' — ' + o.n, on = sent()[key];
     const imp = o.imp, d = imp ? num(o.p) - num(imp.p) : 0;
-    return `<div class="opt ${o.pick ? 'pick' : ''}" data-dk="${esc((it.room || ROOM) + '|' + (it.srcName || it.name) + '|' + o.n)}" data-dl="${esc((it.srcName || it.name) + ': ' + o.n + ' (' + o.p + ', ' + o.s + ')')}" data-st="${esc(o.st ?? (o.pick ? 'consider' : ''))}">
+    return `<div class="opt ${o.pick ? 'pick' : ''}" data-dk="${esc((it.room || ROOM) + '|' + (it.srcName || it.name) + '|' + o.n)}" data-dl="${esc((it.srcName || it.name) + ': ' + o.n + ' (' + o.p + ', ' + o.s + ')')}" data-st="${esc(o.st ?? (o.pick && ['Coffee table','Fridge','Washer'].includes(it.srcName || it.name) ? 'consider' : ''))}">
       <div class="opt-head">${photoHTML(it, o)}<div class="opt-info">
         ${o.t || o.pick ? `<div class="ot">${esc((o.t || '⭐ Top pick').replace(/Pick/g, 'Top pick'))}</div>` : ''}
         <div class="on">${esc(o.n)}</div>
-        <div class="opr">${esc(o.p)}</div>
+        <div class="opr">${esc(priceText(o.p))}</div>
         <div class="ometa">${esc(o.s)}${o.c ? ' · checked ' + esc(o.c) : ''}</div>
       </div></div>
       ${imp ? `<div class="oimp">🌍 Import: ${esc(imp.p)} from ${esc(imp.s)} · ${esc(imp.d)} · <b class="${d > 0 ? 'good' : ''}">${esc((d > 0 ? 'saves ~' : 'costs ~') + fmt(Math.round(Math.abs(d) / 50) * 50) + (d > 0 ? '' : ' more'))}</b></div><details class="oimp-note"><summary>How we worked it out</summary>${esc(imp.n)}</details>` : ''}
@@ -91,16 +92,13 @@
     const n = (it.o || []).length;
     const sub = [n ? n + ' option' + (n > 1 ? 's' : '') : '', it.price ? esc(it.price) : '', it.sub ? esc(it.sub) : ''].filter(Boolean).join(' · ');
     return `<article class="room-item" data-item="${esc(NEST_ITEMS.id(ROOM,it.name))}"><div class="sec" id="${slug(short(it.name))}"><h2>${iconOf(it)} ${esc(it.name)}</h2>${it.o?.some(o=>o.pick)?'<span class="top-pick">⭐ Top pick</span>':''}
-      ${sub ? `<p class="isub">${sub}</p>` : ''}${it.note ? `<p class="item-note">${it.note}</p>` : !n ? `<p class="item-note">No options yet. Tap 🔎 and I'll find some.</p>` : ''}</div>
+      ${it.conditional ? '<p class="conditional-tag">Only if needed</p>' : ''}${sub ? `<p class="isub">${sub}</p>` : ''}${it.note ? `<p class="item-note">${it.note}</p>` : !n ? `<p class="item-note">No options picked yet.</p>` : ''}</div>
       ${n ? `<div class="opts">${it.o.map(o => optHTML(it, o)).join('')}</div>` : ''}
-      <div class="iacts">${n > 1 ? `<button type="button" class="cmpb" data-cmp="${esc(it.name)}">⚖️ Compare side by side</button>` : ''}${n ? '' : `<button type="button" data-done="${esc(it.name)}">✓ Got it</button>`}<button type="button" data-more="${esc(it.srcName || it.name)}">🔎 More options</button><button type="button" data-skip="${esc(it.name)}">✕ Don't need it</button></div></article>`;
+      <div class="iacts">${n > 1 ? `<button type="button" class="cmpb" data-cmp="${esc(it.name)}">⚖️ Compare side by side</button>` : ''}${n ? '' : `<button type="button" data-done="${esc(it.name)}">🧾 Mark Bought</button>`}<button type="button" data-more="${esc(it.srcName || it.name)}">🔎 Find options</button><button type="button" data-skip="${esc(it.name)}">✕ Don't need it</button></div></article>`;
   };
 
   const roomItems = NEST_ITEMS.forRoom(ROOM);
   const needRoot = document.getElementById('need');
-  document.getElementById('maybe-wrap').remove();
-  document.getElementById('bought-sec').remove();
-  document.getElementById('boughtlist').closest('.panel').remove();
   needRoot.innerHTML = need.concat(maybe).map(itemHTML).join('');
   for (const item of roomItems.filter(x=>x.boughtHTML)) {
     needRoot.insertAdjacentHTML('beforeend', `<article id="${slug(short(item.name))}" class="room-item panel" data-item="${esc(item.id)}"><ul class="bl">${item.boughtHTML}</ul></article>`);
@@ -111,27 +109,53 @@
     group.innerHTML=`<h2 class="status-label status-${key}">${label} <span class="status-count"></span></h2><div class="status-items"></div><p class="status-empty">Nothing here yet.</p>`;
     needRoot.append(group); return group;
   });
+  // Keep option nodes (and their decision controls) intact as choices change.
+  const parts = new Map(cards.map(card => [card, new Map()]));
   function regroup() {
     for (const card of cards) {
       const item=roomItems.find(x=>x.id===card.dataset.item), status=NEST_ITEMS.status(item);
-      if(item.ref) { needRoot.append(card); card.dataset.reference='true'; }
-      else groups.find(g=>g.dataset.status===status).querySelector('.status-items').append(card);
-      if(item.ref) {
-        let badge=card.querySelector(':scope > .item-status');
-        if(!badge) { badge=document.createElement('div'); card.prepend(badge); }
-        badge.className='item-status status-label status-'+status;
-        badge.textContent=NEST_ITEMS.label(status)+' · reference only, counted in '+item.source.room;
+      card.dataset.status=status;
+      groups.find(g=>g.dataset.status===status).querySelector('.status-items').append(card);
+      if(item.ref && !card.querySelector('.reference-note')) {
+        const note=document.createElement('p'); note.className='reference-note';
+        note.textContent='Reference only, counted in '+item.source.room;
+        card.querySelector('.sec').append(note);
       }
       const opts=card.querySelector('.opts');
       if(opts) {
+        const fragments=parts.get(card);
+        // Collect before detaching fragments so no option is lost on regroup.
+        const options=[...card.querySelectorAll('[data-dk]'), ...[...fragments.values()].flatMap(part=>[...part.querySelectorAll('[data-dk]')])];
+        for(const part of fragments.values()) part.remove();
         let rejected=card.querySelector('.rejected');
         if(!rejected) { rejected=document.createElement('details'); rejected.className='rejected'; rejected.innerHTML='<summary>Rejected</summary><div class="opts"></div>'; opts.after(rejected); }
-        for(const opt of card.querySelectorAll('[data-dk]')) {
+        for(const opt of options) {
           const os=NEST_ITEMS.optionStatus(item,item.o.find(o=>NEST_ITEMS.optionKey(item,o)===opt.dataset.dk));
-          (os==='reject'?rejected.querySelector('.opts'):opts).append(opt);
+          let target=opts;
+          if(os==='reject') target=rejected.querySelector('.opts');
+          else if(os!==status) {
+            let part=fragments.get(os);
+            if(!part) {
+              part=card.cloneNode(true);
+              part.removeAttribute('data-item'); part.dataset.fragment=item.id; part.dataset.status=os;
+              part.querySelector('.sec').id=slug(short(item.name))+'-'+os;
+              part.querySelectorAll('[data-dk], .rejected').forEach(el=>el.remove());
+              fragments.set(os,part);
+            }
+            groups.find(g=>g.dataset.status===os).querySelector('.status-items').append(part);
+            target=part.querySelector('.opts');
+          }
+          target.append(opt);
           let tag=opt.querySelector('.option-status');
           if(!tag) { tag=document.createElement('div'); opt.prepend(tag); }
           tag.className='option-status status-label status-'+os; tag.textContent=os==='reject'?'✕ Rejected':NEST_ITEMS.label(os);
+        }
+        for(const part of [card,...fragments.values()]) {
+          const count=part.querySelector('.opts').children.length;
+          const sub=part.querySelector('.isub');
+          sub.textContent=sub.textContent.replace(/^\d+ options?/,count+' option'+(count===1?'':'s'));
+          const top=part.querySelector('.top-pick');
+          if(top) top.hidden=!part.querySelector('.opts > .pick');
         }
         const count=rejected.querySelectorAll('[data-dk]').length;
         rejected.querySelector('summary').textContent='Rejected · '+count; rejected.hidden=!count;
@@ -141,6 +165,8 @@
       const count=group.querySelector('.status-items').children.length;
       group.querySelector('.status-count').textContent='· '+count;
       group.querySelector('.status-empty').hidden=!!count;
+      group.dataset.empty=String(!count);
+      group.hidden=group.dataset.status==='bought'&&!count;
     }
     const summary=NEST_ITEMS.summary(ROOM);
     document.getElementById('hero').innerHTML=`<div class="lbl">${esc(ROOM)} · still to spend</div><div class="big">~${NEST_ITEMS.money(summary.toGo)} <small>to go</small></div><div class="bigsub">Recommended + conditional${summary.unpriced ? ` · ${summary.unpriced} unpriced` : ''}. Bought: ${NEST_ITEMS.money(summary.spent)} (known).</div>`;
@@ -178,7 +204,7 @@
   const cRender = () => {
     const opts = cIt.o, pk = pickOf(cIt), sel = cSel.map(i => opts[i]);
     const picker = ov.querySelector('.pickrow'), left = picker.scrollLeft;
-    picker.innerHTML = opts.map((o, i) => `<button type="button" data-ci="${i}" style="--t:${cTints[cSel.indexOf(i)] || cTints[0]}" aria-pressed="${cSel.includes(i)}">${o.pick ? '⭐ ' : ''}${esc(short(o.n))} · ${esc(o.p)}</button>`).join('');
+    picker.innerHTML = opts.map((o, i) => `<button type="button" data-ci="${i}" style="--t:${cTints[cSel.indexOf(i)] || cTints[0]}" aria-pressed="${cSel.includes(i)}">${o.pick ? '⭐ ' : ''}${esc(short(o.n))} · ${esc(priceText(o.p))}</button>`).join('');
     picker.scrollLeft = left;
     const prices = sel.map(o => num(o.p)), low = Math.min(...prices.filter(Boolean));
     const vs = o => { if (o === pk) return '⭐ Recommended'; if (!pk || !num(o.p)) return ''; const d = num(o.p) - num(pk.p); return d === 0 ? 'Same as recommended' : (d > 0 ? '+' : '−') + fmt(Math.abs(d)) + ' vs recommended'; };
@@ -190,7 +216,7 @@
     ov.querySelector('.cmp-body').innerHTML =
       `<div class="cmp-mini" style="--n:${sel.length}">${sel.map((o, i) => `<b style="--t:${cTints[i]}">${o.pick ? '⭐ ' : ''}${esc(short(o.n))}</b>`).join('')}</div>` +
       `<div class="chead" style="--n:${sel.length}">${sel.map((o, i) => `<div class="h" style="--t:${cTints[i]}">${photoHTML(cIt, o)}<div><small>${esc(o.s)}</small><b>${esc(o.n)}</b>${o.u ? `<a class="op" href="${esc(o.u)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div></div>`).join('')}</div>` +
-      group('💰 Price', row('Price', o => txt(o.p, num(o.p) && num(o.p) === low ? 'best' : '')) +
+      group('💰 Price', row('Price', o => txt(priceText(o.p), num(o.p) && num(o.p) === low ? 'best' : '')) +
         row('vs recommended', o => txt(vs(o))) +
         (sel.some(o => o.imp) ? row('Import (landed)', o => ({ h: o.imp ? esc(o.imp.p) + (o.imp.d ? '<br><small>' + esc(o.imp.d) + '</small>' : '') : '', cls: o.imp && num(o.imp.p) && num(o.imp.p) < num(o.p) ? 'best' : '' })) : '')) +
       group('🛒 Where to buy', row('Shop', o => txt((o.s || '') + (o.c ? ' · checked ' + o.c : ''))) +
@@ -234,9 +260,9 @@
     if (b.dataset.cmp) { cOpen(b.dataset.cmp); return; }
     if (b.dataset.k) {
       if (!APP) { b.classList.add('sent'); b.textContent = '✓ Sent'; }
-      if (await go(b.dataset.k, '✅ Bought: ' + b.dataset.k, b)) { b.classList.add('sent'); b.textContent = '✓ Sent'; }
+      if (await go(b.dataset.k, '🧾 Bought: ' + b.dataset.k, b)) { b.classList.add('sent'); b.textContent = '✓ Sent'; }
     }
-    else if (b.dataset.done) go(b.dataset.done, '✅ Bought: ' + b.dataset.done, b);
+    else if (b.dataset.done) go(b.dataset.done, '🧾 Bought: ' + b.dataset.done, b);
     else if (b.dataset.more) go('more:' + b.dataset.more, '🔎 More options please: ' + b.dataset.more, b);
     else if (b.dataset.skip) go('skip:' + b.dataset.skip, "✕ Don't need: " + b.dataset.skip, b);
   });
