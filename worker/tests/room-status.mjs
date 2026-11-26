@@ -68,6 +68,7 @@ for(const room of ['lounge','bedroom','kitchen','bathroom','office','water']) {
       }
     }
     assert.equal(d.querySelectorAll('#jump a').length,items.length,'One navigation link per item');
+    assert.deepEqual([...d.querySelectorAll('#jump a')].map(a=>a.hash.slice(1)),Array.from(items,it=>M.slug(it.name)),'Chip order stays in canonical data order after status changes');
     assert.equal(d.querySelectorAll('.item-status').length,0,'No repeated item status');
     const ids=[...d.querySelectorAll('[id]')].map(e=>e.id);
     assert.equal(new Set(ids).size,ids.length,'Unique anchors');
@@ -128,6 +129,15 @@ for(const room of ['lounge','bedroom','kitchen','bathroom','office','water']) {
   assert.equal(option.querySelector('[data-dv=consider]').textContent,'Considering ✓ (tap to undo)');
   option.querySelector('[data-dv=consider]').click();verify();
   w.dispatchEvent(new w.Event('nest:sync'));verify();
+  // Mark two initially-Need items in reverse data order, then buy both.
+  const pair=Array.from(items).filter(x=>!x.ref&&x.o?.length&&M.status(x)==='need').slice(0,2).reverse();
+  for(const status of ['considering','bought'])for(const target of pair) {
+    const opt=[...d.querySelectorAll('[data-dk]')].find(e=>e.dataset.dk===M.optionKey(target,target.o[0]));
+    opt.querySelector('[data-dv='+ (status==='considering'?'consider':'bought') +']').click();
+    assert.equal(d.querySelector('.status-group[data-status='+status+'] [data-item]').dataset.item,target.id,'Most recently changed item is first');
+    verify();
+  }
+  await Promise.resolve();
   dom.window.close();
 }
 console.log('Offline room status checks passed: six rooms, mixed statuses, unique options/anchors, filters, legacy purchases, reject/undo, sync, compact Add rows and copy.');

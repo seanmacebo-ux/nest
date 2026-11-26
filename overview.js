@@ -27,14 +27,14 @@
     if(view==='rooms') {
       root.innerHTML='<div class="room-hub status-hub">'+[...ROOMS,{g:'WiFi',href:'wifi.html',ic:'🛜'}].map(r=>{const s=M.summary(r.g);return `<a class="room-link" href="${r.href}" data-room-summary="${esc(r.g)}"><b>${r.ic} ${esc(r.g)}</b><div class="room-counts">${M.statuses.map(([k,l])=>`<span class="status-${k}" data-count="${k}">${s.counts[k]} ${l}</span>`).join(' · ')}</div><strong>~${M.money(s.toGo)} to go</strong><small>${s.unpriced} unpriced · conditional items included</small></a>`;}).join('')+'</div><p><a href="list.html">Shopping · all rooms together →</a></p>';
     } else if(view==='overview') {
-      const selected=inventory.filter(x=>active==='all'||M.status(x)===active);
+      const selected=M.ordered(inventory).filter(x=>active==='all'||M.status(x)===active);
       const focus=document.activeElement?.dataset.view;
       document.getElementById('views-switcher').innerHTML='<div class="view-segments" role="group" aria-label="Views">'+views.map(([key,label])=>`<button type="button" class="status-${key}" data-view="${key}" aria-pressed="${active===key}">${label} <span data-view-count="${key}">${inventory.filter(x=>key==='all'||M.status(x)===key).length}</span></button>`).join('')+'</div>';
       const {total}=M.totals(selected);
       root.dataset.activeView=active;
       root.innerHTML=`<div class="view-total" role="status"><h2>${views.find(x=>x[0]===active)[1]} · ${selected.length} items</h2><strong data-view-total="${total}">${M.totalText(selected)}</strong><p>Known one-off prices; recommended estimates for unbought items. Services shown per month. Conditional items included; comparison alternatives count once per item.</p></div>`+[...new Set(selected.map(x=>x.room))].map(room=>`<section class="view-room" data-view-room="${esc(room)}"><h2>${esc(room)} · ${selected.filter(x=>x.room===room).length}</h2>${selected.filter(x=>x.room===room).map(card).join('')}</section>`).join('')+(selected.length?'':'<p class="status-empty">Nothing here yet.</p>')+'<details class="history"><summary>Budget and buying notes</summary><p>Budget to start: ~R27k, set 18 Oct. The old locked-in estimate was ~R48,919, or ~R27,808 without the fridge and washer. Those were historical estimates; the current view total uses today’s item statuses.</p><p>On every buy: pay by card, inspect before signing, and keep the box and receipt for the warranty. Appliance and furniture after-sales can be weak. LASA had no public reviews recorded; they offered 30-day returns.</p></details>';
       if(focus)document.querySelector(`[data-view="${focus}"]`)?.focus({preventScroll:true});
-    } else root.innerHTML=M.statuses.map(([key,label])=>group(key,label,inventory.filter(x=>M.status(x)===key))).join('');
+    } else root.innerHTML=M.statuses.map(([key,label])=>group(key,label,M.ordered(inventory).filter(x=>M.status(x)===key))).join('');
     window.DECIDE?.wire(root);
   }
   document.getElementById('views-switcher')?.addEventListener('click',e=>{

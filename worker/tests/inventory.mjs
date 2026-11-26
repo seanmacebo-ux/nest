@@ -4,26 +4,36 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const read=name=>readFileSync(new URL('../public/'+name,import.meta.url),'utf8');
 const text=html=>html.replace(/<[^>]+>/g,'');
-const choices={},ticks={},listeners={},nodes={};
+const choices={},ticks={},listeners={},clicks={},nodes={};
 const element=()=>({innerHTML:'',dataset:{},addEventListener(name,fn){this.handler=fn;},querySelector(selector){
   const tag=selector==='b'?'b':selector==='small'?'small':'span';
   const cls=selector.startsWith('.')?'[^>]*class="'+selector.slice(1)+'"[^>]*':'[^>]*';
   const match=this.innerHTML.match(new RegExp('<'+tag+cls+'>([\\s\\S]*?)</'+tag+'>'));
   return {textContent:text(match?.[1]||'')};
 }});
-const document={addEventListener:()=>{},body:{dataset:{overview:'overview'}},activeElement:null,
+const document={addEventListener:(name,fn)=>clicks[name]=fn,body:{dataset:{overview:'overview'}},activeElement:null,
   createElement:element,getElementById:id=>nodes[id]??=element(),querySelector:()=>null,querySelectorAll:()=>[]};
 const NEST={_get:()=>choices,isTicked:id=>!!ticks[id]};
-const ctx={navigator:{},document,NEST,location:{search:''},URLSearchParams,localStorage:{getItem:()=>null},fetch:async()=>({ok:false}),Event,
+const ctx={setTimeout:()=>0,navigator:{},document,NEST,location:{search:''},URLSearchParams,localStorage:{getItem:()=>null},fetch:async()=>({ok:false}),Event,
   window:{NEST,addEventListener:(name,fn)=>listeners[name]=fn}};
 vm.createContext(ctx);
 vm.runInContext(read('nest.js'),ctx);
 ctx.window.NEST._get=NEST._get;ctx.window.NEST.isTicked=NEST.isTicked;ctx.NEST=ctx.window.NEST;
 vm.runInContext(read('room-data.js')+read('item-status.js'),ctx);
 ctx.NEST_ITEMS=ctx.window.NEST_ITEMS;
+const preserve= listeners['nest:choices'], capture=clicks.click;
 const M=ctx.NEST_ITEMS,canonical=M.items.filter(x=>!x.ref);
 const item=name=>M.items.find(x=>x.name===name);
-assert.deepEqual(JSON.parse(JSON.stringify(M.summary().counts)),{need:17,considering:15,bought:13});
+assert.deepEqual(JSON.parse(JSON.stringify(M.summary('Office + streaming').counts)),{need:5,considering:4,bought:2});
+for(const name of ['Gaming keyboard','Gaming mouse']) {
+ const it=item(name);assert.equal(M.status(it),'need');assert.equal(it.o.filter(o=>o.pick).length,1);
+ assert.ok(it.o.every(o=>o.c==='26 Nov'&&o.n&&o.p&&o.s&&o.u&&o.w&&o.t));
+}
+assert.equal(item('Gaming keyboard').o.length,6);assert.equal(item('Gaming mouse').o.length,4);
+const desk=item('Desk(s) for both of you').o.find(o=>o.pick);
+assert.equal(desk.p,'R3,647');assert.equal(desk.img,'img/p/d340c614fc.webp');
+assert.match(desk.w,/2 desks \+ corner piece/);assert.match(desk.w,/products\/axa-150cm-desk/);assert.match(desk.w,/products\/desks-axa-desk-connection/);
+assert.deepEqual(JSON.parse(JSON.stringify(M.summary().counts)),{need:19,considering:15,bought:13});
 assert.equal(M.totals(canonical.filter(x=>x.name==='Coffee table')).total,1609);
 assert.equal(M.status(item('Coffee table')),'considering');
 assert.deepEqual(JSON.parse(JSON.stringify(M.summary('Bathroom').counts)),{need:0,considering:2,bought:0});
@@ -88,6 +98,20 @@ for(const view of ['need','considering','bought','all']) {
  assert.deepEqual(ids.sort(),Array.from(expected,x=>x.id.replace(/&/g,'&amp;')).sort());
  assert.match(nodes.overview.innerHTML,new RegExp('data-view-total="'+M.totals(expected).total+'"'));
 }
+// Recent-first placement is shared by rooms and the real Overview renderer.
+for(const state of ['consider','bought']) {
+ const pair=['Gaming mouse','Gaming keyboard'].map(item);
+ for(const [i,it] of pair.entries()) {
+  choices[M.optionKey(it,it.o[0])]={v:state,changedAt:100+i};
+  const status=state==='consider'?'considering':'bought';
+  assert.equal(M.ordered(M.forRoom(it.room)).filter(x=>M.status(x)===status)[0].id,it.id,'Room placement is recent first');
+  nodes['views-switcher'].handler({target:{closest:()=>({dataset:{view:status}})}});
+  const office=nodes.overview.innerHTML.split('data-view-room="Office + streaming"')[1];
+  assert.ok(office.indexOf('data-item="'+it.id+'"')<office.indexOf('data-item="'+pair[0].id+'"')||i===0,'Overview placement is recent first within room');
+  assert.deepEqual([...nodes['views-switcher'].innerHTML.matchAll(/data-view="([^"]+)"/g)].map(m=>m[1]),['considering','need','bought','all'],'View pill order stays fixed');
+ }
+}
+for(const it of ['Gaming mouse','Gaming keyboard'].map(item))delete choices[M.optionKey(it,it.o[0])];
 // Shopping uses the same canonical inventory, grouped by status.
 document.body.dataset.overview='shopping';vm.runInContext(read('overview.js'),ctx);await new Promise(resolve=>setTimeout(resolve,0));
 assert.equal((nodes.overview.innerHTML.match(/class="summary-item shopping-item"/g)||[]).length,canonical.length);
@@ -96,6 +120,7 @@ for(const status of ['need','considering','bought'])assert.match(nodes.overview.
 vm.runInContext(read('item-surfaces.js'),ctx);
 for(const [status,n] of Object.entries(M.summary().counts))assert.ok(nodes['home-inventory'].innerHTML.includes(n+' '+M.label(status)));
 assert.equal((nodes['wifi-inventory'].innerHTML.match(/data-item=/g)||[]).length,4);
+assert.match(nodes['wifi-inventory'].innerHTML,/3 Need<\/span> · <span[^>]+>0 Considering<\/span> · <span[^>]+>1 Bought/);
 console.log('Inventory regressions passed: legacy choice migration, Top picks, purchased/completed status, exact prices, references, shared choices, checklist transitions, Overview filters/totals, Shopping and Home summaries.');
 for(const room of [null,...new Set(canonical.map(x=>x.room))])console.log(JSON.stringify({room:room||'All',...M.summary(room)}));
 
@@ -155,6 +180,9 @@ for (const room of [...new Set(M.items.map(it=>it.room))]) {
       assert.equal(chip.children[2].className,'jump-dot');
     }
   }
+  // Simulate section reordering: chips must keep the canonical room order.
+  const original=jump.children.map(a=>a.hash);cards.reverse();events['nest:choices']();
+  assert.deepEqual(jump.children.map(a=>a.hash),original,'Status DOM order cannot reorder chips');cards.reverse();
   const last=jump.children.at(-1);
   jump.click({target:{closest:()=>last},preventDefault(){}});
   assert.equal(last.attrs['aria-current'],'location');
@@ -175,3 +203,51 @@ for (const room of [...new Set(M.items.map(it=>it.room))]) {
   }
 }
 console.log('Room navigation checks passed: seven rooms, per-item anchors/dots, status filters, bought/reference items, synced WiFi ticks, anchor clicks, offsets, and scroll-spy.');
+
+// Simulated layout verifies the measured viewport correction without a browser.
+const query=document.querySelectorAll;
+let y=1000, visible=[];
+ctx.window.scrollY=y;
+ctx.window.scrollBy=({top})=>{y+=top;ctx.window.scrollY=y;};
+ctx.window.scrollTo=({top})=>{y=top;ctx.window.scrollY=y;};
+function box(dataset,position,parent=null) {
+ return {dataset,position,hidden:false,
+  getAttribute(k){return this.dataset[k==='data-dk'?'dk':'item'];},
+  getBoundingClientRect(){return {top:this.position-y,bottom:this.position-y+400};},
+  getClientRects(){return this.hidden?[]:[{}];},
+  closest(selector){return selector==='[data-dk]'?(this.dataset.dk?this:null):(parent||this);}};
+}
+document.querySelectorAll=selector=>visible.filter(n=>selector==='[data-dk]'?n.dataset.dk:n.dataset.item);
+for(const mode of ['move','replace','reject','filtered']) {
+ y=1000;ctx.window.scrollY=y;
+ const card=box({item:'test'},800), opt=box({dk:'test|option'},1250,card), next=box({item:'next'},1700);
+ visible=[card,opt,next];capture({target:opt});await Promise.resolve();preserve();
+ if(mode==='move') {card.position+=900;opt.position+=900;next.position+=900;}
+ if(mode==='replace') {visible=[box({item:'test'},1700),box({dk:'test|option'},2150,card),next];}
+ if(mode==='reject') {opt.hidden=true;card.position+=500;}
+ if(mode==='filtered') {visible=[next];next.position-=600;}
+ await Promise.resolve();
+ assert.equal(y,mode==='reject'?1500:mode==='filtered'?400:1900,mode+' preserves the tapped option, item, or next surviving card');
+}
+document.querySelectorAll=query;
+console.log('Viewport correction checks passed: moved nodes, Overview replacement, rejected options and filtered-out items.');
+
+// Exercise the real decision click handler, including Bought and timestamp ties.
+const create=document.createElement;
+document.createElement=()=>({setAttribute(){}});
+ctx.NEST._set=(_,value)=>Object.assign(choices,value);
+ctx.window.dispatchEvent=()=>preserve();
+vm.runInContext(read('decide.js'),ctx);
+const keyboard=item('Gaming keyboard'), keyboardKey=M.optionKey(keyboard,keyboard.o[0]);
+const fakeOption={dataset:{dk:keyboardKey,st:''},classList:{contains:c=>c==='opt',toggle(){}},querySelectorAll:()=>[]};
+let timestamp=0;
+for(const [dv,expected] of [['consider','considering'],['reject','need'],['bought','bought'],['bought','need']]) {
+ const button={dataset:{dv},closest:()=>fakeOption};
+ clicks.click({target:{closest:s=>s==='[data-dv]'?button:null},preventDefault(){},stopPropagation(){}});
+ assert.equal(M.status(keyboard),expected,'Actual '+dv+' click sets/undoes the shared status');
+ assert.ok(choices[keyboardKey].changedAt>timestamp,'Each rapid tap has a distinct, increasing order');
+ timestamp=choices[keyboardKey].changedAt;
+ await Promise.resolve();
+}
+delete choices[keyboardKey];document.createElement=create;
+console.log('Decision handler checks passed: Consider, Reject, Bought, undo and strictly increasing saved timestamps.');

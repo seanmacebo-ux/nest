@@ -52,5 +52,46 @@
     const mine=items.filter(x=>!x.ref&&(!room||x.room===room)), counts=Object.fromEntries(statuses.map(([key])=>[key,mine.filter(x=>status(x)===key).length]));
     return {counts,toGo:mine.filter(x=>status(x)!=='bought').reduce((n,x)=>n+price(x),0),spent:mine.filter(x=>status(x)==='bought').reduce((n,x)=>n+price(x),0),unpriced:mine.filter(x=>!x.ref&&status(x)!=='bought'&&!price(x)&&!x.tick).length};
   }
-  window.NEST_ITEMS={items,statuses,id,slug,number,money,status,price,summary,totals,totalText,choiceState,optionState,optionKey,optionStatus,label:key=>statuses.find(x=>x[0]===key)?.[1],forRoom:room=>items.filter(x=>x.room===room)};
+  // Transition ranks cover remote/legacy changes; saved timestamps survive reloads.
+  const previous=new Map(items.map(it=>[it.id,status(it)])), changed=new Map();
+  let sequence=Date.now(), tapped=null;
+  const ordered=list=>{
+    const saved=choices();
+    const rank=it=>{
+      const current=status(it);
+      if(!['considering','bought'].includes(current))return 0;
+      const stamps=(it.o||[]).filter(o=>optionStatus(it,o)===current).map(o=>Number(saved[optionKey(it,o)]?.changedAt)||0);
+      return Math.max(0,...stamps)||(changed.get(it.id)||0);
+    };
+    return list.map(it=>({it,rank:rank(it)})).sort((a,b)=>b.rank-a.rank).map(x=>x.it);
+  };
+  document.addEventListener('click',e=>{
+    tapped=e.target.closest?.('[data-item]') ? e.target : null;
+    // A microtask can run between native capture and bubble listeners.
+    setTimeout(()=>{tapped=null;},0);
+  },true);
+  function preserve() {
+    const cards=[...document.querySelectorAll('[data-item]')];
+    const target=tapped?.closest('[data-dk]')||tapped?.closest('[data-item]')||cards.find(c=>c.getBoundingClientRect().bottom>150&&!c.hidden);
+    tapped=null;
+    const top=target?.getBoundingClientRect().top, y=window.scrollY;
+    const item=target?.closest('[data-item]'), itemTop=item?.getBoundingClientRect().top;
+    const next=cards.slice(cards.indexOf(item)+1).find(c=>!c.hidden), nextTop=next?.getBoundingClientRect().top;
+    Promise.resolve().then(()=>{
+      const find=(key,value)=>[...document.querySelectorAll('['+key+']')].find(c=>c.getAttribute(key)===value&&c.getClientRects().length);
+      const anchor=target?.dataset.dk?find('data-dk',target.dataset.dk):null;
+      const card=item&&find('data-item',item.dataset.item), fallback=next&&find('data-item',next.dataset.item);
+      const node=anchor||card||fallback, before=anchor?top:card?itemTop:nextTop;
+      if(node)window.scrollBy({top:node.getBoundingClientRect().top-before,behavior:'instant'});
+      else if(target)window.scrollTo({top:y,behavior:'instant'});
+    });
+    for(const it of items) {
+      const current=status(it);
+      if(previous.get(it.id)!==current)changed.set(it.id,sequence=Math.max(Date.now(),sequence+1));
+      previous.set(it.id,current);
+    }
+  }
+  window.addEventListener('nest:choices',preserve);
+  window.addEventListener('nest:sync',preserve);
+  window.NEST_ITEMS={ordered,items,statuses,id,slug,number,money,status,price,summary,totals,totalText,choiceState,optionState,optionKey,optionStatus,label:key=>statuses.find(x=>x[0]===key)?.[1],forRoom:room=>items.filter(x=>x.room===room)};
 })();

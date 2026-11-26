@@ -296,8 +296,8 @@ h3, h4 { font-size: var(--t-h3); }
 #nest-sync-status::before { content: ""; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--amber); }
 #nest-sync-status[data-state="synced"]::before { background: var(--good); }
 #views-switcher { margin-top: var(--s-3); padding: var(--s-1) 0; }
-.view-segments { display: flex; overflow-x: auto; gap: var(--s-1); scrollbar-width: none; }
-.view-segments button { flex: none; white-space: nowrap; padding: var(--s-2) var(--s-3); min-height: 44px; }
+.view-segments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-1); }
+.view-segments button { min-width: 0; white-space: normal; padding: var(--s-2) var(--s-3); min-height: 44px; }
 .view-total { margin: var(--s-4) 0; }
 .view-total h2 { font-size: var(--t-h3); margin: 0 0 var(--s-2); }
 .view-total > strong { display: block; font-family: var(--font-heading); font-size: var(--t-display); line-height: 1.15; letter-spacing: -.03em; }
@@ -329,3 +329,6 @@ summary { min-height: 44px; align-content: center; }
 .shopping-item .view-option .dec { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
 .shopping-item .view-option .dec button { width: auto; flex: 1; }
 .shopping-item .item-link { padding: var(--s-2) 0; }
+
+/* Status moves use measured viewport restoration rather than native anchoring. */
+body[data-room], body[data-overview] { overflow-anchor: none; }

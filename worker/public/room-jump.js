@@ -31,19 +31,20 @@
     frame = null;
     const visible = [...jump.querySelectorAll('a')].filter(a => !a.hidden);
     const line = nav.offsetHeight + jump.offsetHeight + 20;
-    let current = visible[0];
+    let current = visible[0], nearest = -Infinity;
     for (const a of visible) {
-      if (document.getElementById(a.hash.slice(1)).getBoundingClientRect().top <= line) current = a;
+      const top = document.getElementById(a.hash.slice(1)).getBoundingClientRect().top;
+      if (top <= line && top > nearest) { current = a; nearest = top; }
     }
     mark(current || null);
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(spy); }
-  function refresh() {
+  function refresh(event) {
     const cards = [...document.querySelectorAll('[data-item]')];
-    // DOM order follows the status groups, including purchased and reference cards.
-    for (const card of cards) {
-      const item = items.find(it => it.id === card.dataset.item);
-      if (!item) continue;
+    // Navigation always follows the room data, independent of status sections.
+    for (const item of items) {
+      const card = cards.find(card => card.dataset.item === item.id);
+      if (!card) continue;
       const status = M.status(item), id = M.slug(item.name);
       if (!card.id && !card.querySelector('[id]')) card.id = id;
       let a = links.get(item.id);
@@ -68,7 +69,9 @@
     }
     for (const group of document.querySelectorAll('.status-group'))
       group.hidden = (filter !== 'all' && group.dataset.status !== filter) || (group.dataset.status === 'bought' && group.dataset.empty === 'true');
-    measure(); spy();
+    measure();
+    // Wait for measured viewport restoration before revealing the active chip.
+    if(event?.type?.startsWith('nest:'))schedule(); else spy();
   }
   function measure() {
     document.documentElement.style.setProperty('--navh', nav.offsetHeight + 'px');

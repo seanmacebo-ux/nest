@@ -18,7 +18,7 @@
   const get = k => { if (APP) { const v = NEST._get(k, {}); return v && typeof v === 'object' ? v : {}; } try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
   const put = (k, v) => { if (APP) { NEST._set(k, v); return; } try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const state = el => {
-    if (el.classList.contains('opt') && window.NEST_ITEMS) {
+    if ((el.classList.contains('opt') || el.classList.contains('view-option')) && window.NEST_ITEMS) {
       const item = NEST_ITEMS.items.find(it => (it.o || []).some(o => NEST_ITEMS.optionKey(it,o) === el.dataset.dk));
       const option = item?.o.find(o => NEST_ITEMS.optionKey(item,o) === el.dataset.dk);
       if (option) {
@@ -33,11 +33,11 @@
     const s = state(el);
     el.classList.toggle('is-consider', s === 'consider');
     el.classList.toggle('is-reject', s === 'reject');
-    el.querySelectorAll('.dec button').forEach(b => {
+    el.querySelectorAll('.dec button, .got[data-dv]').forEach(b => {
       const on = b.dataset.dv === s;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = b.dataset.dv === 'consider' ? (on ? (el.querySelector('.option-status') ? 'Considering ✓ (tap to undo)' : '🤔 Considering') : '🤔 Consider') : (on ? '✕ Rejected · undo' : '✕ Reject');
+      b.textContent = b.dataset.dv === 'bought' ? (on ? 'Bought ✓ (tap to undo)' : '🧾 Bought') : b.dataset.dv === 'consider' ? (on ? (el.querySelector('.option-status') ? 'Considering ✓ (tap to undo)' : '🤔 Considering') : '🤔 Consider') : (on ? '✕ Rejected · undo' : '✕ Reject');
     });
   };
 
@@ -49,6 +49,7 @@
       const slot = el.querySelector('.dec');
       if (state(el) === 'bought') { slot.innerHTML = el.querySelector('.option-status') ? '' : '<span class="status-label status-bought">🧾 Bought</span>'; paint(el); return; }
       if (!slot.querySelector('button')) slot.innerHTML = '<button type="button" data-dv="consider"></button><button type="button" data-dv="reject"></button>';
+      if(el.classList.contains('view-option')&&!slot.querySelector('[data-dv=bought]'))slot.insertAdjacentHTML('beforeend','<button type="button" data-dv="bought">🧾 Bought</button>');
       paint(el);
     });
     tray();
@@ -89,11 +90,14 @@
 
   document.addEventListener('click', e => {
     if (e.target.closest('.dectray .send')) { send(); return; }
-    const b = e.target.closest('.dec button'); if (!b) return;
+    const b = e.target.closest('[data-dv]'); if (!b) return;
     const el = b.closest('[data-dk]'); if (!el) return;
     e.preventDefault(); e.stopPropagation();
     const k = el.dataset.dk, cur = state(el), v = cur === b.dataset.dv ? '' : b.dataset.dv;
-    const all = get(KEY); all[k] = v; put(KEY, all);
+    const all = get(KEY);
+    // Strictly increasing even for rapid taps in the same millisecond.
+    const latest = Math.max(0, ...Object.values(all).map(value => Number(value?.changedAt) || 0));
+    all[k] = {v, changedAt: Math.max(Date.now(), latest + 1)}; put(KEY, all);
     if (!APP) {
       const p = get(PEND);
       if (v === (el.dataset.st || '')) delete p[k]; else p[k] = { v, l: el.dataset.dl || k };
@@ -105,5 +109,6 @@
   document.addEventListener('DOMContentLoaded', () => { if (!APP) document.body.appendChild(bar); wire(); });
   // The other phone's choices arrive with each sync.
   window.addEventListener('nest:sync', () => wire());
+  window.addEventListener('nest:choices', () => wire());
   window.DECIDE = { wire };
 })();

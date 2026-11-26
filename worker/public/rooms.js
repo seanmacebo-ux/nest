@@ -73,7 +73,6 @@
   const priceText = p => p === 'Ask for price' ? 'No price listed' : p;
 
   const optHTML = (it, o) => {
-    const key = it.name + ' — ' + o.n, on = sent()[key];
     const imp = o.imp, d = imp ? num(o.p) - num(imp.p) : 0;
     return `<div class="opt ${o.pick ? 'pick' : ''}" data-dk="${esc((it.room || ROOM) + '|' + (it.srcName || it.name) + '|' + o.n)}" data-dl="${esc((it.srcName || it.name) + ': ' + o.n + ' (' + o.p + ', ' + o.s + ')')}" data-st="${esc(o.st ?? (o.pick && ['Coffee table','Fridge','Washer'].includes(it.srcName || it.name) ? 'consider' : ''))}">
       <div class="opt-head">${photoHTML(it, o)}<div class="opt-info">
@@ -84,7 +83,7 @@
       </div></div>
       ${imp ? `<div class="oimp">🌍 Import: ${esc(imp.p)} from ${esc(imp.s)} · ${esc(imp.d)} · <b class="${d > 0 ? 'good' : ''}">${esc((d > 0 ? 'saves ~' : 'costs ~') + fmt(Math.round(Math.abs(d) / 50) * 50) + (d > 0 ? '' : ' more'))}</b></div><details class="oimp-note"><summary>How we worked it out</summary>${esc(imp.n)}</details>` : ''}
       ${o.w ? `<p class="ow">${o.w}</p>` : ''}${o.f ? `<p class="of">⚠️ ${o.f}</p>` : ''}${o.yt ? `<p class="oyt">▶️ Reviews: ${o.yt.map(v => `<a href="${esc(v.u)}" target="_blank" rel="noopener">${esc(v.l)}</a>`).join(' · ')}</p>` : o.ytx ? `<p class="oyt">▶️ ${esc(o.ytx)}</p>` : ''}
-      <div class="opt-actions"><div class="acts">${o.u ? `<a class="op" href="${esc(o.u)}" target="_blank" rel="noopener">Open ↗</a>` : ''}<button type="button" class="got ${on ? 'sent' : ''}" data-k="${esc(key)}" aria-label="Bought this: ${esc(o.n)}">${on ? '✓ Sent' : '🧾 Bought'}</button></div>
+      <div class="opt-actions"><div class="acts">${o.u ? `<a class="op" href="${esc(o.u)}" target="_blank" rel="noopener">Open ↗</a>` : ''}<button type="button" data-dv="bought" class="got" aria-label="Bought this: ${esc(o.n)}">🧾 Bought</button></div>
       <div class="dec"></div></div>
     </div>`;
   };
@@ -111,8 +110,9 @@
   });
   // Keep option nodes (and their decision controls) intact as choices change.
   function regroup() {
-    for (const card of cards) {
-      const item=roomItems.find(x=>x.id===card.dataset.item), status=NEST_ITEMS.status(item);
+    for (const item of NEST_ITEMS.ordered(roomItems)) {
+      const card=cards.find(card=>card.dataset.item===item.id);
+      const status=NEST_ITEMS.status(item);
       card.dataset.status=status;
       groups.find(g=>g.dataset.status===status).querySelector('.status-items').append(card);
       if(item.ref && !card.querySelector('.reference-note')) {
@@ -264,13 +264,9 @@
   });
 
   document.addEventListener('click', async e => {
-    const b = e.target.closest('button'); if (!b || b.closest('.dec') || b.closest('.cmp-ov')) return;
+    const b = e.target.closest('button'); if (!b || b.dataset.dv || b.closest('.dec') || b.closest('.cmp-ov')) return;
     if (b.dataset.cmp) { cOpen(b.dataset.cmp); return; }
-    if (b.dataset.k) {
-      if (!APP) { b.classList.add('sent'); b.textContent = '✓ Sent'; }
-      if (await go(b.dataset.k, '🧾 Bought: ' + b.dataset.k, b)) { b.classList.add('sent'); b.textContent = '✓ Sent'; }
-    }
-    else if (b.dataset.done) go(b.dataset.done, '🧾 Bought: ' + b.dataset.done, b);
+    if (b.dataset.done) go(b.dataset.done, '🧾 Bought: ' + b.dataset.done, b);
     else if (b.dataset.more) go('more:' + b.dataset.more, '🔎 More options please: ' + b.dataset.more, b);
     else if (b.dataset.skip) go('skip:' + b.dataset.skip, "✕ Don't need: " + b.dataset.skip, b);
   });
