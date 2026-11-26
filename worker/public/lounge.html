@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=20261125-views">
-<link rel="stylesheet" href="rooms.css?v=20261126-jump">
+<link rel="stylesheet" href="rooms.css?v=20261126-compact">
 <script src="nest.js?v=20261112c"></script>
 <script>if (!/github\.io$/.test(location.hostname) && window.NEST) document.documentElement.classList.add('nest-app');</script>
-<link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-compact">
 </head>
 <body data-tone="shopping" data-room="Lounge">
 <header class="nav"></header>
@@ -31,7 +31,7 @@
   <header>
     <div class="eyebrow"><span class="dot"></span> The flat · room by room</div>
     <h1>🛋️ Lounge.</h1>
-    <p class="sub">The couch, TV and everything around them. Filter items by status below. Mark options 🤔 Consider or ✕ Reject, your choices save automatically for both of you.</p>
+    <p class="sub">The couch, TV and everything around them.</p>
   </header>
 
   <nav class="jump" id="jump" aria-label="Jump to"></nav>
@@ -39,15 +39,15 @@
   <section class="hero" id="hero"></section>
 
   <details class="addbox">
-    <summary><span class="pl">＋</span><span><b>Add something</b><small>TVs, monitors, anything. Paste a link if you've seen one.</small></span></summary>
+    <summary><span class="pl" aria-hidden="true">＋</span><b>Add to lounge</b></summary>
     <div class="abd">
+    <p>Add an item or paste a product link.</p>
     <div class="qchips" aria-label="Quick add">
       <button type="button" data-q="TV: ">📺 TV</button>
-      <button type="button" data-q="Monitor: ">🖥️ Monitor</button>
-      <button type="button" data-q="Microwave: ">🍲 Microwave</button>
-      <button type="button" data-q="Mini PC: ">💻 Mini PC</button>
+      <button type="button" data-q="Coffee table: ">☕ Coffee table</button>
+      <button type="button" data-q="Lamp: ">💡 Lamp</button>
     </div>
-    <textarea id="addtxt" placeholder="e.g. Monitor, 27 inch, for work, under R3k" aria-label="What do you need?"></textarea>
+    <textarea id="addtxt" placeholder="e.g. Floor lamp for the lounge, under R1000" aria-label="What do you need?"></textarea>
     <button type="button" class="sendbtn" id="addsend">Send to The Nest on Telegram →</button>
     <div class="how">Several things at once is fine: one per line. I'll find options with the browser and put them on this list.</div>
     </div>
@@ -66,10 +66,10 @@
 
   <div class="foot">LOUNGE · part of the flat, room by room · updated 14 Nov 2026 · The Nest</div>
 </div>
-<script src="room-data.js?v=20261125-ia"></script>
+<script src="room-data.js?v=20261126-compact"></script>
 <script src="item-status.js?v=20261125-views"></script>
 <script src="decide.js?v=20261125-ia"></script>
-<script src="rooms.js?v=20261126-jump"></script>
+<script src="rooms.js?v=20261126-compact"></script>
 <script src="room-jump.js?v=20261126-jump"></script>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css?v=20261125-views">
-<link rel="stylesheet" href="rooms.css?v=20261126-jump">
+<link rel="stylesheet" href="rooms.css?v=20261126-compact">
 <style>
   .lt { width: 100%; border-collapse: collapse; margin: 11px 0 0; font-size: 13px; }
   .lt th { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
@@ -45,7 +45,7 @@
   .sp .v.bad { color: var(--red); }
   .sp .s { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
 </style>
-<link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-compact">
 </head>
 <body data-tone="shopping" data-room="WiFi">
 <header class="nav"></header>
@@ -55,20 +55,21 @@
   <header>
     <div class="eyebrow"><span class="dot"></span> Fibre at Unit 30, Victoria Square · ✅ live since mid-Nov</div>
     <h1>The <em>WiFi</em>.</h1>
-    <p class="sub">The line is in: <b>Evotel fibre, 120/120</b>. Evotel owns the fibre to the flat. Afrihost is only the account it's billed through (R897 a month, in Mishka's name). The comparison below is kept for reference.</p>
+    <p class="sub">Evotel 120/120 fibre is live. Afrihost bills R897/month in Mishka’s name.</p>
   </header>
 
-  <div class="panel" style="margin-top:28px;border:2px solid var(--good)">
+  <nav class="jump" id="jump" aria-label="Jump to item"></nav>
+  <div id="wifi-inventory" class="panel"></div>
+  <details class="wifi-speed panel">
+    <summary>Speed test · 129 down / 134 up</summary>
     <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink)">✅ Live: Evotel fibre line, 120/120</div>
     <div class="speed">
       <div class="sp"><div class="k">Download / upload</div><div class="v">129 / 134</div><div class="s">Mbps on Sean's phone over WiFi, 17 Nov. A little over the 120/120 you pay for.</div></div>
       <div class="sp"><div class="k">Mishka's streams</div><div class="v">134 up</div><div class="s">A 1080p stream needs about 6–10 up, so there's loads of headroom.</div></div>
     </div>
     <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)">Ping wasn't on the screenshot. If calls or games ever stutter, check it under <b>View results history</b> in Speedtest, or run waveform.com/tools/bufferbloat.</p>
-  </div>
+  </details>
 
-  <nav class="jump" id="jump" aria-label="Jump to item"></nav>
-  <div id="wifi-inventory" class="panel"></div>
   <!-- ===================== WIFI ===================== -->
   <div class="sec" style="margin-top:28px"><h2>🛜 How we chose (for reference)</h2>
     <p>Short version: take a <b>100 down / 50 up</b> line, and spend on a <b>good router</b>. The router fixes the lag you feel, not the ISP.</p></div>
@@ -155,7 +156,7 @@
 </div>
 
 <script src="nest.js?v=20261112c"></script>
-<script src="room-data.js"></script><script src="item-status.js"></script><script src="item-surfaces.js"></script>
+<script src="room-data.js?v=20261126-compact"></script><script src="item-status.js"></script><script src="item-surfaces.js"></script>
 <script src="room-jump.js?v=20261126-jump"></script>
 </body>
 </html>

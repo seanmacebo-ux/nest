@@ -159,3 +159,8 @@ body #jump button.status-need, body .view-segments button.status-need { color:va
 body #jump button.status-considering, body .view-segments button.status-considering { color:var(--consider); }
 body #jump button.status-bought, body .view-segments button.status-bought { color:var(--bought); }
 body #jump button[aria-pressed=true], body .view-segments button[aria-pressed=true] { background:var(--surface-2); border:1px solid currentColor; }
+
+/* Room summaries use a quieter tint in their smaller space. */
+body[data-room] .hero { background: linear-gradient(125deg, color-mix(in srgb, var(--tone) 9%, var(--surface)), var(--surface)); }
+body[data-room] details.addbox > summary .pl { background: var(--accent-soft); color: var(--tone); }
+body[data-room] .room-item > .sec .isub { color: var(--ink-soft); }

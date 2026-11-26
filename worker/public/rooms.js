@@ -91,7 +91,7 @@
     const n = (it.o || []).length;
     const sub = [n ? n + ' option' + (n > 1 ? 's' : '') : '', it.price ? esc(it.price) : '', it.sub ? esc(it.sub) : ''].filter(Boolean).join(' · ');
     return `<article class="room-item" data-item="${esc(NEST_ITEMS.id(ROOM,it.name))}"><div class="sec" id="${slug(short(it.name))}"><h2>${iconOf(it)} ${esc(it.name)}</h2>${it.o?.some(o=>o.pick)?'<span class="top-pick">⭐ Top pick</span>':''}
-      <p>${sub ? `<span class="isub">${sub}</span>` : ''}${it.note ? ' ' + it.note : ''}${!n && !it.note ? ' No options yet. Tap 🔎 and I\'ll find some.' : ''}</p></div>
+      ${sub ? `<p class="isub">${sub}</p>` : ''}${it.note ? `<p class="item-note">${it.note}</p>` : !n ? `<p class="item-note">No options yet. Tap 🔎 and I'll find some.</p>` : ''}</div>
       ${n ? `<div class="opts">${it.o.map(o => optHTML(it, o)).join('')}</div>` : ''}
       <div class="iacts">${n > 1 ? `<button type="button" class="cmpb" data-cmp="${esc(it.name)}">⚖️ Compare side by side</button>` : ''}${n ? '' : `<button type="button" data-done="${esc(it.name)}">✓ Got it</button>`}<button type="button" data-more="${esc(it.srcName || it.name)}">🔎 More options</button><button type="button" data-skip="${esc(it.name)}">✕ Don't need it</button></div></article>`;
   };
@@ -116,9 +116,12 @@
       const item=roomItems.find(x=>x.id===card.dataset.item), status=NEST_ITEMS.status(item);
       if(item.ref) { needRoot.append(card); card.dataset.reference='true'; }
       else groups.find(g=>g.dataset.status===status).querySelector('.status-items').append(card);
-      let badge=card.querySelector(':scope > .item-status');
-      if(!badge) { badge=document.createElement('div'); card.prepend(badge); }
-      badge.className='item-status status-label status-'+status; badge.textContent=NEST_ITEMS.label(status)+(item.ref?' · reference only, counted in '+item.source.room:'');
+      if(item.ref) {
+        let badge=card.querySelector(':scope > .item-status');
+        if(!badge) { badge=document.createElement('div'); card.prepend(badge); }
+        badge.className='item-status status-label status-'+status;
+        badge.textContent=NEST_ITEMS.label(status)+' · reference only, counted in '+item.source.room;
+      }
       const opts=card.querySelector('.opts');
       if(opts) {
         let rejected=card.querySelector('.rejected');
@@ -140,7 +143,7 @@
       group.querySelector('.status-empty').hidden=!!count;
     }
     const summary=NEST_ITEMS.summary(ROOM);
-    document.getElementById('hero').innerHTML=`<div class="lbl">${esc(ROOM)} · still to spend</div><div class="big">~${NEST_ITEMS.money(summary.toGo)} <small>to go</small></div><div class="bigsub">Estimate from recommended options. ${summary.unpriced} unpriced; conditional items included. ${NEST_ITEMS.money(summary.spent)} bought (known prices).</div>`;
+    document.getElementById('hero').innerHTML=`<div class="lbl">${esc(ROOM)} · still to spend</div><div class="big">~${NEST_ITEMS.money(summary.toGo)} <small>to go</small></div><div class="bigsub">Recommended + conditional${summary.unpriced ? ` · ${summary.unpriced} unpriced` : ''}. Bought: ${NEST_ITEMS.money(summary.spent)} (known).</div>`;
   }
   window.addEventListener('nest:choices',regroup); window.addEventListener('nest:sync',regroup);
   regroup();

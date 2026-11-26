@@ -271,3 +271,29 @@
 #jump [data-status="considering"] .jump-dot { background:var(--consider, var(--amber)); }
 #jump [data-status="bought"] .jump-dot { background:var(--bought, var(--good)); }
 #jump a:focus-visible, .room-filters button:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+
+/* Keep room controls compact while preserving phone-sized tap targets. */
+body[data-room] .wrap { padding-top: 16px; }
+body[data-room] .wrap > header h1 { margin-top: 8px; }
+body[data-room] .wrap > header .sub { margin-top: 6px; font-size: 14px; line-height: 20px; }
+body[data-room] .room-filters { margin: 12px 0 4px; }
+body[data-room] #jump { padding-top: 6px; padding-bottom: 6px; margin-bottom: 0; }
+body[data-room] .hero { margin-top: 12px; padding: 12px 14px; }
+body[data-room] .hero .big { margin-top: 4px; font-size: 26px; }
+body[data-room] .hero .bigsub { margin-top: 6px; font-size: 12px; line-height: 17px; }
+body[data-room] details.addbox { margin-top: 10px; }
+body[data-room] details.addbox > summary { padding: 6px 12px; min-height: 44px; gap: 8px; }
+body[data-room] details.addbox > summary .pl { width: 24px; height: 24px; font-size: 18px; }
+body[data-room] details.addbox > summary b { font-size: 14px; }
+body[data-room] .status-group { margin: 16px 0; }
+body[data-room] .status-group > h2 { margin: 0 0 10px; }
+body[data-room] .room-item { margin-bottom: 16px; }
+body[data-room] .room-item > .sec { margin: 0 0 10px; }
+body[data-room] .room-item > .sec .isub { display: block; margin: 4px 0 0; font-size: 12px; line-height: 18px; }
+body[data-room] .room-item > .sec .item-note { margin: 6px 0 0; font-size: 14px; line-height: 21px; }
+body[data-room] .room-item .opts { margin-top: 8px; }
+body[data-room] .room-item.panel { padding: 10px 12px; }
+body[data-room] .item-status { margin: 8px 0; }
+body[data-room] .top-pick { margin: 4px 0 0; }
+body[data-room] .wifi-speed { margin-top: 12px; padding: 8px 12px; }
+.wifi-speed > summary { cursor: pointer; min-height: 44px; align-content: center; font-size: 14px; font-weight: 600; }

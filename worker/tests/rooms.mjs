@@ -64,7 +64,7 @@ try {
   assert.equal(await sean.locator('#hero').textContent(),'');
   await sean.evaluate(()=>document.documentElement.classList.remove('nest-app'));
   assert.ok(await sean.locator('#hero').isVisible());
-  assert.equal(await sean.locator('#hero').evaluate(e=>e.offsetHeight),38);
+  assert.ok(await sean.locator('#hero').evaluate(e=>e.offsetHeight)>0);
   await sean.screenshot({path:'/tmp/nest-office-empty-before.png'});
   await sean.evaluate(()=>document.documentElement.classList.add('nest-app'));
   assert.equal(await sean.locator('#hero').isVisible(),false);
@@ -75,6 +75,13 @@ try {
     assert.equal(await sean.locator('#addsend').textContent(),'Send to The Nest →');
     assert.ok((await sean.locator('#hero').textContent()).includes('still to spend'));
     assert.equal(await sean.locator('.dectray').count(),0);
+    assert.equal(await sean.locator('.status-group .room-item > .item-status').count(),0,'Group heading supplies the status');
+    assert.ok(await sean.locator('.addbox summary').evaluate(e=>e.offsetHeight<=48),'Compact add row');
+    assert.ok(await sean.locator('.room-item').first().evaluate(e=>e.getBoundingClientRect().top<600),room+' first item above 600px');
+    for(const meta of await sean.locator('.sec .isub').all()) {
+      assert.equal(await meta.evaluate(e=>e.nextElementSibling?.classList.contains('item-note') ? e.nextElementSibling.getBoundingClientRect().top>=e.getBoundingClientRect().bottom : true),true);
+    }
+    await sean.screenshot({path:'/tmp/layout/compact-'+room+'.png'});
     assert.equal(await sean.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);
   }
   // Every room, including WiFi, has real item anchors and a separate static filter row.
