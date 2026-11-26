@@ -41,8 +41,9 @@
   function schedule() { if (!frame) frame = requestAnimationFrame(spy); }
   function refresh(event) {
     const cards = [...document.querySelectorAll('[data-item]')];
-    // Navigation always follows the room data, independent of status sections.
-    for (const item of items) {
+    // The menu follows the page: same order as the cards on screen, so the chip order matches the scroll order.
+    const onPage = cards.map(card => items.find(item => item.id === card.dataset.item)).filter(Boolean);
+    for (const item of onPage) {
       const card = cards.find(card => card.dataset.item === item.id);
       if (!card) continue;
       const status = M.status(item), id = M.slug(item.name);
