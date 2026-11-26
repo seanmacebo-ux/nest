@@ -22,9 +22,9 @@ const BOUGHT={
 "Office + streaming": [
 "<li><span class=\"ic\">💻</span><span class=\"tx\"><b>Laptop:</b> Dell G5 5587 <small>Device Shop. Arrived 5 Nov, set up.</small></span><span class=\"pr\">R8,913</span></li>",
 "<li><span class=\"ic\">💡</span><span class=\"tx\"><b>Ring light + tripod</b> <small>Already had them.</small></span><span class=\"pr\">—</span></li>",
-"<li><span class=\"ic\">🖥️</span><span class=\"tx\"><b>Desks: 2 × L-shaped corner desk, brown</b> <small>Takealot (Sing E), 2 × R1,199. Paid 26 Nov, due Tue 1 Dec.</small></span><span class=\"pr\">R2,398</span></li>",
+"<li><span class=\"ic\">🖥️</span><span class=\"tx\"><b>Desks: 2 × L-shaped corner desk, brown</b> <small>Takealot (Sing E), 2 × R1,199. Paid 26 Nov, due Tue 1 Dec. One each, a shared home office (Sean, 27 Nov).</small></span><span class=\"pr\">R2,398</span></li>",
 "<li><span class=\"ic\">💺</span><span class=\"tx\"><b>Office chair: adjustable mesh chair with headrest</b> <small>Takealot (Muchen Home &amp; Life). Paid 26 Nov, due Fri 4 Dec.</small></span><span class=\"pr\">R1,699</span></li>",
-"<li><span class=\"ic\">🎙️</span><span class=\"tx\"><b>Streaming mic: Fifine AM8 NEO (ordered twice)</b> <small>Takealot. Two orders, 26 Nov (#232094931 due 4 Dec, #232180052 due 1 Dec), R1,149 each. Only one is needed.</small></span><span class=\"pr\">R2,298</span></li>"
+"<li><span class=\"ic\">🎙️</span><span class=\"tx\"><b>Streaming mics: 2 × Fifine AM8 NEO</b> <small>Takealot. Two orders, 26 Nov (#232094931 due 4 Dec, #232180052 due 1 Dec), R1,149 each. One each, on purpose (Sean, 27 Nov).</small></span><span class=\"pr\">R2,298</span></li>"
 ],
 "Bathroom": ["<li><span class=\"ic\">🚿</span><span class=\"tx\"><b>Weddell Duo shower filter refills: KEEPOW 1+3 pack</b> <small>Amazon. Ordered 26 Nov, arriving 11 to 17 Dec.</small></span><span class=\"pr\">R1,314</span></li>"]
 };
