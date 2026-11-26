@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261125-views">
-<link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
+<link rel="stylesheet" href="style.css?v=20261126-system">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-system">
 </head>
 <body data-tone="primary">
 <header class="nav"></header>
@@ -30,18 +30,18 @@
     <h1>Building a life,<br><em>together</em>.</h1>
     <p class="sub">Everything that keeps us together, in one place: the home, the money, Mishka's recovery, medical aid, the car, and whatever comes next.</p>
     <div style="margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <button id="shareBtn" type="button" style="font:inherit;font-weight:600;font-size:14px;cursor:pointer;border:none;border-radius: var(--r-sm);padding:11px 18px">📤 Share with Mishka</button>
-      <a href="recovery.html" style="font-weight:600;font-size:14px;text-decoration:none;border-radius: var(--r-sm);padding:11px 18px;background:var(--baby-soft);color:var(--baby)">💛 Mishka's recovery</a>
-      <span id="shareMsg" style="font-size:13px;color:var(--ink-soft)"></span>
+      <button id="shareBtn" type="button" style="font:inherit;font-weight:600;font-size:var(--t-body-s);cursor:pointer;border:none;border-radius: var(--r-sm);padding:11px 18px">📤 Share with Mishka</button>
+      <a href="recovery.html" style="font-weight:600;font-size:var(--t-body-s);text-decoration:none;border-radius: var(--r-sm);padding:11px 18px;background:var(--baby-soft);color:var(--baby)">💛 Mishka's recovery</a>
+      <span id="shareMsg" style="font-size:var(--t-label);color:var(--ink-soft)"></span>
     </div>
-    <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft);max-width:64ch"><b>📲 Put it on your home screen:</b> on <b>iPhone</b>, open it in Safari, tap Share, then <b>Add to Home Screen</b>. On <b>Android</b>, open it in Chrome, tap ⋮, then <b>Install app</b>.</p>
-    <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-soft);max-width:64ch">On any option, tap <b>🤔 Consider</b> or <b>✕ Reject</b>, then <b>Send to The Nest</b>. I save it so you both see it. See every room together on the <a href="decided.html">Overview</a> page.</p>
+    <details class="install-help"><summary>Add to home screen</summary><p><b>iPhone:</b> open in Safari, tap Share, then Add to Home Screen. <b>Android:</b> open in Chrome, tap ⋮, then Install app.</p></details>
+    <p class="status-help">Consider or Reject · saved for both · <a href="decided.html">Overview</a></p>
   </header>
 
   <div class="sec"><h2>Right now · 11 Nov</h2>
     <p>You're in the new place. No rush on anything below. It'll keep.</p></div>
   <div class="panel">
-    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14.5px">
+    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:var(--t-body)">
       <li>🏡 <b>Home: Unit 30, 114 Victoria Square, Baker Rd, Eden Glen.</b> 3-bed. Gate contacts with Lyn: Mishka is option 1, Sean option 2.</li>
       <li>👵 <b>Mom is staying with you</b> at Victoria Square for now.</li>
       <li>💡 <b>Water and electricity are both prepaid and on you,</b> on top of the rent.</li>
@@ -59,7 +59,7 @@
   <div class="sec" id="surname"><h2>🪪 Mishka's surname: Edenvale Home Affairs</h2>
     <p>Mishka takes Macebo by applying for a new Smart ID card with your marriage certificate. Her ID number stays the same. Checked on dha.gov.za, 13 Nov.</p></div>
   <div class="panel">
-    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:14.5px">
+    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;font-size:var(--t-body)">
       <li>📍 <b>Edenvale Home Affairs:</b> 86 Van Riebeeck Ave, cnr Hendrik Potgieter, Edenvale. 011 452 4015 / 16. It issues Smart ID cards.</li>
       <li>🕗 <b>Hours:</b> Mon–Fri 8:00–15:30. The last Wednesday of the month opens at 9:00.</li>
       <li>🎒 <b>Take:</b> her current ID (green book or card) · the <b>marriage certificate</b>, original plus a certified copy · <b>R140</b> · her phone (they SMS when the card is ready). Sean should go too with his passport, in case the office wants his consent or ID.</li>
@@ -72,13 +72,13 @@
 
   <div class="sec"><h2>The money</h2></div>
   <div class="panel money-card" data-tone="money">
-    <div class="num" style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:clamp(34px,6vw,48px);color:var(--accent);letter-spacing:-.02em;line-height:1">~R24k <span style="font-size:.5em;color:var(--ink-soft)">left over / month</span></div>
+    <div class="num" style="font-family:var(--font-heading);font-weight:600;font-size:var(--t-display);color:var(--accent);letter-spacing:-.02em;line-height:1">~R24k <span style="font-size:var(--t-body-s);color:var(--ink-soft)">left over / month</span></div>
     <p style="margin:12px 0 0;max-width:64ch">Your 7 Oct budget spent about R40k of your R52k. Without the R12k a month that was set aside there, you spend about R28k, which leaves roughly R24k a month. It's a rough number until you redo the budget. First it finishes the flat, then it builds the car deposit.</p>
   </div>
 
   <div class="sec"><h2>What's still to pay</h2></div>
   <div class="panel">
-    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14.5px">
+    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:var(--t-body)">
       <li><b>Furniture still to buy:</b> bed frame (Queen XL), coffee table (R1,609), plus the fridge and washer only if Baker Rd has no fridge and Mom's washer doesn't come. Room by room: <a href="#rooms">see the rooms</a>.</li>
       <li><b>Coming back to you:</b> R16,905 Greenstone Ridge deposit, once Josh signs the release letter.</li>
       <li style="border-top:1px solid var(--line,#e5e2da);padding-top:8px;margin-top:2px"><b>Then the car:</b> licence first, buy around Q2 2027. A new R200k car on a personal loan is about R5,630 a month over 5 years (car finance ~R4,570), plus insurance. Details on <a href="cars.html">Cars</a>.</li>
@@ -87,7 +87,7 @@
 
   <div class="sec"><h2>Month by month</h2></div>
   <div class="panel">
-    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:14px">
+    <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:var(--t-body-s)">
       <li><b>Oct:</b> ✅ Baker Rd lease + R23,800 · ✅ mattress, TV + TV stand bought</li>
       <li><b>Nov:</b> ✅ moved in · ✅ mattresses + TV delivered 2 Nov · ✅ laptop arrived 5 Nov · ✅ fibre live · Greenstone Ridge deposit back · ✅ couch delivered · bed frame (Queen XL) · Black Friday Fri 27 Nov · Mishka's surname at Edenvale Home Affairs</li>
       <li><b>Dec:</b> coffee table and any small buys as cash allows · start the car-deposit pot</li>

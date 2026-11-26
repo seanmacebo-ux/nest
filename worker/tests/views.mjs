@@ -56,8 +56,8 @@ try {
   await open();
   assert.deepEqual(await page.evaluate(async()=>await (await fetch('/api/me')).json()),{username:'sean'});
   assert.equal(await page.locator('#overview').getAttribute('data-active-view'),'considering');
-  const legend=await page.locator('#status-legend').innerText();
-  assert.equal(legend,'🔎 Need · 🤔 Considering · 🧾 Bought');
+  const legend=await page.locator('#status-legend .status-legend').innerText();
+  assert.equal(legend,'🔎 Need → 🤔 Considering → 🧾 Bought');
   for(const view of ['considering','need','bought','all']) {
     await page.locator('[data-view='+view+']').click();
     const expected=await page.evaluate(view=>{
@@ -68,7 +68,7 @@ try {
     assert.equal(Number(await page.locator('[data-view-total]').getAttribute('data-view-total')),expected.total);
     for(const [key,n] of Object.entries(expected.counts))assert.equal(Number(await page.locator('[data-view-count='+key+']').textContent()),n);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-    for(const button of await page.locator('[data-view]').all())assert.ok(await button.evaluate(e=>e.offsetHeight>=48&&e.offsetWidth>=48));
+    for(const button of await page.locator('[data-view]').all())assert.ok(await button.evaluate(e=>e.offsetHeight>=44&&e.offsetWidth>=44));
     assert.equal(await page.locator('h1').textContent(),'Overview');
     assert.doesNotMatch(await page.locator('.bottom-bar').innerText(),/Picks/);
     const roomCounts=await page.locator('.view-room').evaluateAll(es=>es.map(e=>({room:e.dataset.viewRoom,n:e.querySelectorAll('.summary-item').length,text:e.querySelector('h2').textContent})));

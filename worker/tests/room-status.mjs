@@ -51,6 +51,21 @@ for(const room of ['lounge','bedroom','kitchen','bathroom','office','water']) {
       active.sort((a,b)=>(a.pick?0:M.optionStatus(it,a)==='considering'?1:2)-(b.pick?0:M.optionStatus(it,b)==='considering'?1:2));
       assert.deepEqual([...card.querySelectorAll(':scope > .opts > [data-dk]')].map(o=>o.dataset.dk),active.map(o=>M.optionKey(it,o)),'Top pick, considering, then remaining options');
       assert.equal(!!card.querySelector('[data-cmp]:not([hidden])'),active.length>=2,'Compare requires two non-rejected options');
+      const toggle=card.querySelector('.option-toggle'), opts=card.querySelector(':scope > .opts');
+      assert.equal(toggle.hidden,active.length<=3);
+      if(active.length>3&&toggle.getAttribute('aria-expanded')!=='true')assert.equal(toggle.textContent,'Show '+(active.length-3)+' more options');
+      assert.equal(toggle.getAttribute('aria-controls'),opts.id);
+      const shown=[...opts.children].filter(o=>!o.hidden);
+      assert.equal(shown.length,toggle.getAttribute('aria-expanded')==='true'?active.length:Math.min(3,active.length));
+      if(active.length>3) {
+        const before=toggle.getAttribute('aria-expanded');
+        toggle.click();
+        assert.notEqual(toggle.getAttribute('aria-expanded'),before);
+        assert.equal([...opts.children].filter(o=>!o.hidden).length,before==='true'?3:active.length);
+        w.dispatchEvent(new w.Event('nest:sync'));
+        assert.equal(toggle.getAttribute('aria-expanded'),before==='true'?'false':'true','Sync preserves expansion');
+        toggle.click();
+      }
     }
     assert.equal(d.querySelectorAll('#jump a').length,items.length,'One navigation link per item');
     assert.equal(d.querySelectorAll('.item-status').length,0,'No repeated item status');
@@ -63,6 +78,7 @@ for(const room of ['lounge','bedroom','kitchen','bathroom','office','water']) {
       assert.equal(opt.querySelector('.option-status').textContent,status==='reject'?'✕ Rejected':M.label(status));
       assert.equal(opt.closest('[data-item]').dataset.item,it.id,'Option stays with its item');
       assert.equal(!!opt.closest('.rejected'),status==='reject','Only rejected options tucked away');
+      if(status==='reject')assert.equal(opt.hidden,false,'Rejected options remain reachable inside their disclosure');
       assert.equal(opt.classList.contains('is-consider'),status==='considering','Decision paint agrees');
     }
     for(const filter of ['need','considering','bought','all']) {

@@ -130,12 +130,34 @@
         let rejected=card.querySelector('.rejected');
         if(!rejected) { rejected=document.createElement('details'); rejected.className='rejected'; rejected.innerHTML='<summary>Rejected</summary><div class="opts"></div>'; opts.after(rejected); }
         for(const {node:opt,status:os} of options) {
+          opt.hidden=false;
           (os==='reject'?rejected.querySelector('.opts'):opts).append(opt);
           let tag=opt.querySelector('.option-status');
           if(!tag) { tag=document.createElement('div'); opt.prepend(tag); }
           tag.className='option-status status-label status-'+os; tag.textContent=os==='reject'?'✕ Rejected':NEST_ITEMS.label(os);
         }
         const activeCount=opts.children.length;
+        let toggle=card.querySelector('.option-toggle');
+        if(!toggle) {
+          toggle=document.createElement('button'); toggle.type='button'; toggle.className='option-toggle';
+          opts.id='options-'+NEST_ITEMS.slug(item.name);
+          toggle.setAttribute('aria-controls',opts.id);
+          toggle.setAttribute('aria-expanded','false');
+          opts.after(toggle);
+          toggle.addEventListener('click',()=> {
+            toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+            updateOptions();
+            window.dispatchEvent(new Event('nest:layout'));
+          });
+        }
+        function updateOptions() {
+          const count=opts.children.length;
+          const expanded=toggle.getAttribute('aria-expanded')==='true';
+          [...opts.children].forEach((opt,i)=>{opt.hidden=!expanded&&i>=3;});
+          toggle.hidden=count<=3;
+          toggle.textContent=expanded?'Show fewer options':'Show '+(count-3)+' more options';
+        }
+        updateOptions();
         const sub=card.querySelector('.isub');
         sub.textContent=sub.textContent.replace(/^\d+ options?/,activeCount+' option'+(activeCount===1?'':'s'));
         const top=card.querySelector('.top-pick');

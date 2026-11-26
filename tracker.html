@@ -17,47 +17,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261125-views">
+<link rel="stylesheet" href="style.css?v=20261126-system">
 <style>
-  .ticker { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: clamp(22px,4vw,30px); box-shadow: var(--shadow); border-top: 4px solid var(--baby); }
+  .ticker { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); box-shadow: var(--shadow); border-top: 4px solid var(--baby); }
   .ticker.move { border-top-color: var(--home); }
   .ticker.move .wk { color: var(--home); }
-  .ticker .wk { font-family: "Bricolage Grotesque", serif; font-weight: 600; font-size: clamp(38px,8vw,60px); line-height: 1; letter-spacing: -.02em; color: var(--baby); }
-  .ticker .meta { color: var(--ink-soft); font-size: 15px; margin-top: 8px; }
+  .ticker .wk { font-family: var(--font-heading); font-weight: 600; font-size: var(--t-display); line-height: 1; letter-spacing: -.02em; color: var(--baby); }
+  .ticker .meta { color: var(--ink-soft); font-size: var(--t-body); margin-top: 8px; }
   .bar { height: 12px; border-radius: var(--r-md); background: var(--surface-2); margin-top: 18px; overflow: hidden; }
   .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--home), var(--baby)); border-radius: var(--r-md); transition: width .6s cubic-bezier(.2,.7,.3,1); }
-  .barlabels { display: flex; justify-content: space-between; font-family: "Figtree", system-ui, sans-serif; font-size: 11px; color: var(--ink-soft); margin-top: 7px; letter-spacing: .04em; }
+  .barlabels { display: flex; justify-content: space-between; font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); color: var(--ink-soft); margin-top: 7px; letter-spacing: .04em; }
 
   .mile { list-style: none; margin: 0; padding: 0; }
   .mile li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px dotted var(--line); align-items: baseline; }
   .mile li:last-child { border-bottom: none; }
-  .mile .when { font-family: "Figtree", system-ui, sans-serif; font-size: 12px; font-weight: 600; color: var(--home); flex: none; width: 92px; }
-  .mile .what { font-size: 14.5px; }
-  .mile .what small { color: var(--ink-soft); display: block; font-size: 12.5px; }
+  .mile .when { font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); font-weight: 600; color: var(--home); flex: none; width: 92px; }
+  .mile .what { font-size: var(--t-body); }
+  .mile .what small { color: var(--ink-soft); display: block; font-size: var(--t-label); }
   .mile li.past { opacity: .5; } .mile li.past .when { color: var(--ink-soft); }
   .mile li.now { background: var(--baby-soft); margin: 0 -12px; padding: 12px; border-radius: var(--r-sm); border-bottom: none; }
   .mile li.now .when { color: var(--baby); }
 
   .todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  .todos li { display: flex; gap: 11px; align-items: flex-start; font-size: 14.5px; padding: 9px 8px; border-radius: var(--r-sm); }
+  .todos li { display: flex; gap: 11px; align-items: flex-start; font-size: var(--t-body); padding: 9px 8px; border-radius: var(--r-sm); }
   .todos li:hover { background: var(--surface-2); }
   .todos .box { flex: none; width: 18px; height: 18px; border-radius: var(--r-sm); border: 2px solid var(--accent); margin-top: 1px; }
-  .todos .txt small { display: block; color: var(--ink-soft); font-size: 12.5px; }
+  .todos .txt small { display: block; color: var(--ink-soft); font-size: var(--t-label); }
 
   .saved { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   @media (max-width: 860px) { .saved { grid-template-columns: 1fr; } }
-  .savecol h4 { font-family: "Bricolage Grotesque", serif; font-weight: 600; font-size: 17px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .savecol h4 { font-family: var(--font-heading); font-weight: 600; font-size: var(--t-h3); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
   .savecol.car h4 { color: var(--car-ink); } .savecol.flat h4 { color: var(--home-ink); } .savecol.mid h4 { color: var(--baby); }
   .savelist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .savelist li a { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; font-size: 13.5px; font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 11px 13px; }
+  .savelist li a { display: flex; justify-content: space-between; gap: 8px; text-decoration: none; font-size: var(--t-body-s); font-weight: 600; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 11px 13px; }
   .savelist li a:hover { border-color: var(--accent); }
   .savelist .go { font-family: "Figtree", system-ui, sans-serif; color: var(--accent); }
-  .emptysave { font-size: 13.5px; color: var(--ink-soft); background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r-sm); padding: 18px; }
+  .emptysave { font-size: var(--t-body-s); color: var(--ink-soft); background: var(--surface); border: 1px dashed var(--line); border-radius: var(--r-sm); padding: var(--s-4); }
 
   .pacer { border-top: 4px solid var(--home); }
 </style>
-<link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
-<link rel="stylesheet" href="tracker-money.css?v=20261126">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-system">
+<link rel="stylesheet" href="tracker-money.css?v=20261126-system">
 </head>
 <body data-tone="money">
 <header class="nav"></header>
@@ -131,7 +131,7 @@
   <div class="foot">TRACKER · saved here, shared between you · The Nest</div>
 </div>
 
-<script src="nest.js?v=20261112c"></script>
+<script src="nest.js?v=20261126-system"></script>
 <script>
 (function(){
   const now = new Date();

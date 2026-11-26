@@ -25,7 +25,7 @@
     const furniture=document.getElementById('tracker-furniture');
     if(furniture)furniture.innerHTML='<span class="box"></span><span class="txt">Furniture board <small>'+['Lounge','Bedroom','Kitchen + dining'].map(room=>room+': '+counts(M.summary(room))).join('<br>')+'<br><a href="decided.html?view=considering">Considering →</a> · <a href="list.html">Shopping →</a></small></span>';
     const wifi=document.getElementById('wifi-inventory');
-    if(wifi)wifi.innerHTML='<b>WiFi · '+counts(M.summary('WiFi'))+'</b>'+M.forRoom('WiFi').map(it=>`<p data-item="${it.id}" data-status="${M.status(it)}">${M.label(M.status(it))} · ${it.name}${it.monthly?' · '+M.money(it.monthly)+'/month':''}</p>`).join('');
+    if(wifi)wifi.innerHTML='<b>WiFi</b><div class="wifi-counts">'+M.statuses.map(([key,label])=>'<span class="status-'+key+'">'+M.summary('WiFi').counts[key]+' '+label+'</span>').join('')+'</div>'+M.forRoom('WiFi').map(it=>`<p data-item="${it.id}" data-status="${M.status(it)}">${M.label(M.status(it))} · ${it.name}${it.monthly?' · '+M.money(it.monthly)+'/month':''}</p>`).join('');
   }
   render();
   window.addEventListener('nest:sync',render);

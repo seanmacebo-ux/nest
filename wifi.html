@@ -20,32 +20,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261125-views">
-<link rel="stylesheet" href="rooms.css?v=20261126-status">
+<link rel="stylesheet" href="style.css?v=20261126-system">
+<link rel="stylesheet" href="rooms.css?v=20261126-system">
 <style>
-  .lt { width: 100%; border-collapse: collapse; margin: 11px 0 0; font-size: 13px; }
-  .lt th { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .lt { width: 100%; border-collapse: collapse; margin: 11px 0 0; font-size: var(--t-label); }
+  .lt th { font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
   .lt td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .lt tr:last-child td { border-bottom: none; }
   .lt .p { font-family: "Figtree", system-ui, sans-serif; font-weight: 600; color: var(--car-ink); white-space: nowrap; }
   .lt .nm { font-weight: 600; }
-  .lt .wy { color: var(--ink-soft); font-size: 12px; display: block; margin-top: 3px; line-height: 1.45; }
+  .lt .wy { color: var(--ink-soft); font-size: var(--t-label); display: block; margin-top: 3px; line-height: 1.45; }
   .lt tr.best td { background: var(--good-soft); }
   .lt tr.no td { opacity: .7; }
   .todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  .todos li { display: flex; gap: 11px; align-items: flex-start; font-size: 14.5px; padding: 9px 8px; border-radius: var(--r-sm); }
+  .todos li { display: flex; gap: 11px; align-items: flex-start; font-size: var(--t-body); padding: 9px 8px; border-radius: var(--r-sm); }
   .todos li:hover { background: var(--surface-2); }
   .todos .box { flex: none; width: 18px; height: 18px; border-radius: var(--r-sm); border: 2px solid var(--accent); margin-top: 1px; }
-  .todos .txt small { display: block; color: var(--ink-soft); font-size: 12.5px; }
+  .todos .txt small { display: block; color: var(--ink-soft); font-size: var(--t-label); }
   .speed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
   @media (max-width: 600px) { .speed { grid-template-columns: 1fr; } }
   .sp { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px; }
-  .sp .k { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
-  .sp .v { font-family: "Bricolage Grotesque", serif; font-weight: 600; font-size: 26px; margin-top: 4px; color: var(--home); }
+  .sp .k { font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .sp .v { font-family: var(--font-heading); font-weight: 600; font-size: var(--t-h2); margin-top: 4px; color: var(--home); }
   .sp .v.bad { color: var(--red); }
-  .sp .s { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .sp .s { font-size: var(--t-label); color: var(--ink-soft); margin-top: 2px; }
 </style>
-<link rel="stylesheet" href="vibrancy.css?v=20261126-compact">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-system">
 </head>
 <body data-tone="shopping" data-room="WiFi">
 <header class="nav"></header>
@@ -62,12 +62,12 @@
   <div id="wifi-inventory" class="panel"></div>
   <details class="wifi-speed panel">
     <summary>Speed test · 129 down / 134 up</summary>
-    <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink)">✅ Live: Evotel fibre line, 120/120</div>
+    <div style="font-family:var(--font-heading);font-weight:600;font-size:var(--t-body);color:var(--home-ink)">✅ Live: Evotel fibre line, 120/120</div>
     <div class="speed">
       <div class="sp"><div class="k">Download / upload</div><div class="v">129 / 134</div><div class="s">Mbps on Sean's phone over WiFi, 17 Nov. A little over the 120/120 you pay for.</div></div>
       <div class="sp"><div class="k">Mishka's streams</div><div class="v">134 up</div><div class="s">A 1080p stream needs about 6–10 up, so there's loads of headroom.</div></div>
     </div>
-    <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)">Ping wasn't on the screenshot. If calls or games ever stutter, check it under <b>View results history</b> in Speedtest, or run waveform.com/tools/bufferbloat.</p>
+    <p style="margin:12px 0 0;font-size:var(--t-label);color:var(--ink-soft)">Ping wasn't on the screenshot. If calls or games ever stutter, check it under <b>View results history</b> in Speedtest, or run waveform.com/tools/bufferbloat.</p>
   </details>
 
   <!-- ===================== WIFI ===================== -->
@@ -75,18 +75,18 @@
     <p>Short version: take a <b>100 down / 50 up</b> line, and spend on a <b>good router</b>. The router fixes the lag you feel, not the ISP.</p></div>
 
   <div class="panel">
-    <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink)">📊 What your MWeb line is actually doing (test, 19 Oct)</div>
+    <div style="font-family:var(--font-heading);font-weight:600;font-size:var(--t-body);color:var(--home-ink)">📊 What your MWeb line is actually doing (test, 19 Oct)</div>
     <div class="speed">
       <div class="sp"><div class="k">Download / upload</div><div class="v">103 / 53.8</div><div class="s">Mbps on your phone over WiFi. That's the full 100/50 you pay R889 for.</div></div>
       <div class="sp"><div class="k">Ping (idle)</div><div class="v">5ms</div><div class="s">Excellent.</div></div>
       <div class="sp"><div class="k">Ping while uploading</div><div class="v bad">234ms</div><div class="s">This is the lag. It's called <b>bufferbloat</b>: when something uploads, the router queues everything else behind it.</div></div>
     </div>
-    <p style="margin:14px 0 0;font-size:13.5px"><b>What it means:</b> MWeb is delivering the speed. The stutter on calls and games comes from the <b>router</b>. So whichever ISP you pick at Baker Rd, pair it with a router that has <b>SQM</b> (smart queue management, a setting that stops uploads from choking everything else).</p>
-    <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-soft)">⏳ Still to do: run the test at <b>waveform.com/tools/bufferbloat</b> on the laptop (on a cable if you can) and send The Nest the grade. Then The Nest prices 2 SQM routers.</p>
+    <p style="margin:14px 0 0;font-size:var(--t-body-s)"><b>What it means:</b> MWeb is delivering the speed. The stutter on calls and games comes from the <b>router</b>. So whichever ISP you pick at Baker Rd, pair it with a router that has <b>SQM</b> (smart queue management, a setting that stops uploads from choking everything else).</p>
+    <p style="margin:8px 0 0;font-size:var(--t-label);color:var(--ink-soft)">⏳ Still to do: run the test at <b>waveform.com/tools/bufferbloat</b> on the laptop (on a cable if you can) and send The Nest the grade. Then The Nest prices 2 SQM routers.</p>
   </div>
 
   <div class="panel" style="margin-top:14px">
-    <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink)">🏆 Baker Rd is on <b>Evotel</b> (checked 26 Oct) → Afrihost 120/120, R897</div>
+    <div style="font-family:var(--font-heading);font-weight:600;font-size:var(--t-body);color:var(--home-ink)">🏆 Baker Rd is on <b>Evotel</b> (checked 26 Oct) → Afrihost 120/120, R897</div>
     <table class="lt">
       <thead><tr><th>ISP · package</th><th>Per month</th></tr></thead>
       <tbody>
@@ -97,12 +97,12 @@
         <tr class="no"><td><span class="nm"><a href="https://www.afrihost.com/fibre/provider/openserve" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">Afrihost · 50/25 ↗</a></span><span class="wy">R200/mo cheaper, but 25 up is <b>exactly Mishka's streaming minimum</b>. One stream plus a video call at the same time would be tight. Skip for now; you can switch down later in a click.</span></td><td class="p">R697</td></tr>
       </tbody>
     </table>
-    <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)">❌ <b>Skip:</b> Vox + Axxess (you have to hand the router back) · Webafrica (R999 whenever you leave) · RSAWEB (up to ~R2,900 if you leave within a year) · Openserve's own ISP (R500 within 12 months, and it can slow your line in the evenings) · MWeb (their own terms let them "limit or soft cap" uncapped lines). Rain 5G (R679) is fine as a <b>backup</b> only.</p>
-    <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-soft)"><b>The Nest's call:</b> if "no cancellation fee" is the hard rule, <b>Cool Ideas 100/50 + your own SQM router</b>. If you'd rather keep ~R90/mo, <b>Afrihost 100/50</b>. Both give 50 up, which covers Mishka's streams with room for your calls.</p>
+    <p style="margin:12px 0 0;font-size:var(--t-label);color:var(--ink-soft)">❌ <b>Skip:</b> Vox + Axxess (you have to hand the router back) · Webafrica (R999 whenever you leave) · RSAWEB (up to ~R2,900 if you leave within a year) · Openserve's own ISP (R500 within 12 months, and it can slow your line in the evenings) · MWeb (their own terms let them "limit or soft cap" uncapped lines). Rain 5G (R679) is fine as a <b>backup</b> only.</p>
+    <p style="margin:8px 0 0;font-size:var(--t-label);color:var(--ink-soft)"><b>The Nest's call:</b> if "no cancellation fee" is the hard rule, <b>Cool Ideas 100/50 + your own SQM router</b>. If you'd rather keep ~R90/mo, <b>Afrihost 100/50</b>. Both give 50 up, which covers Mishka's streams with room for your calls.</p>
   </div>
 
   <div class="panel" style="margin-top:14px">
-    <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink)">📋 Every Openserve package, side by side (checked live 20 Oct)</div>
+    <div style="font-family:var(--font-heading);font-weight:600;font-size:var(--t-body);color:var(--home-ink)">📋 Every Openserve package, side by side (checked live 20 Oct)</div>
     <table class="lt">
       <thead><tr><th>Down / Up</th><th><a href="https://www.afrihost.com/fibre/provider/openserve" target="_blank" rel="noopener noreferrer" style="color:inherit">Afrihost ↗</a></th><th><a href="https://coolideas.co.za/fibre-packages/?fno=OPENSERVE&amp;promo=1&amp;speed_min=10&amp;speed_max=1000" target="_blank" rel="noopener noreferrer" style="color:inherit">Cool Ideas ↗</a></th></tr></thead>
       <tbody>
@@ -118,12 +118,12 @@
         <tr><td class="nm">1000 / 500</td><td class="p">—</td><td class="p">R1,699</td></tr>
       </tbody>
     </table>
-    <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)"><b>Afrihost includes:</b> installation (usually R2,300), activation (usually R575) and a WiFi router you keep (usually R999). R249 router delivery, ~1 week to install, one calendar month's notice to cancel (R999 if you leave within 6 months). Uncapped, unshaped, unthrottled. Sean's screenshot of this list, 20 Oct, matches.<br><b>Cool Ideas includes:</b> a free-to-use (rented) router with R200 delivery, month-to-month, no cancellation fee. Install covers the first 8m of trenching.<br><b>Rule of thumb:</b> Afrihost is cheaper at every speed. Cool Ideas costs a bit more for zero cancellation fee and better ping. Mishka's streams need 25 up minimum, so 100/50 is the sweet spot.</p>
+    <p style="margin:12px 0 0;font-size:var(--t-label);color:var(--ink-soft)"><b>Afrihost includes:</b> installation (usually R2,300), activation (usually R575) and a WiFi router you keep (usually R999). R249 router delivery, ~1 week to install, one calendar month's notice to cancel (R999 if you leave within 6 months). Uncapped, unshaped, unthrottled. Sean's screenshot of this list, 20 Oct, matches.<br><b>Cool Ideas includes:</b> a free-to-use (rented) router with R200 delivery, month-to-month, no cancellation fee. Install covers the first 8m of trenching.<br><b>Rule of thumb:</b> Afrihost is cheaper at every speed. Cool Ideas costs a bit more for zero cancellation fee and better ping. Mishka's streams need 25 up minimum, so 100/50 is the sweet spot.</p>
   </div>
 
   <div class="panel" style="margin-top:14px">
-    <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink)">🔎 Every other ISP on Openserve: 100/50 (checked 20 Oct, stealth browser)</div>
-    <p style="margin:6px 0 0;font-size:12.5px;color:var(--ink-soft)">Pulled from the <a href="https://fibretiger.co.za/network/openserve" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">Fibretiger</a> and <a href="https://fastestfibre.co.za/openserve-fibre-deals/" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">FastestFibre</a> comparison sites, with RSAWEB confirmed on its own shop. The "first year" column includes promos + once-off fees, so you can compare like for like.</p>
+    <div style="font-family:var(--font-heading);font-weight:600;font-size:var(--t-body);color:var(--home-ink)">🔎 Every other ISP on Openserve: 100/50 (checked 20 Oct, stealth browser)</div>
+    <p style="margin:6px 0 0;font-size:var(--t-label);color:var(--ink-soft)">Pulled from the <a href="https://fibretiger.co.za/network/openserve" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">Fibretiger</a> and <a href="https://fastestfibre.co.za/openserve-fibre-deals/" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">FastestFibre</a> comparison sites, with RSAWEB confirmed on its own shop. The "first year" column includes promos + once-off fees, so you can compare like for like.</p>
     <table class="lt">
       <thead><tr><th>ISP · 100/50 · the catch</th><th>Per month</th><th>First year</th></tr></thead>
       <tbody>
@@ -137,11 +137,11 @@
         <tr class="best"><td><span class="nm"><a href="https://coolideas.co.za/fibre-packages/?fno=OPENSERVE&amp;promo=1&amp;speed_min=10&amp;speed_max=100&amp;package=100-50mbps" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">Cool Ideas ↗</a></span><span class="wy"><b>Zero cancellation fee</b>, best ping. Rented router (buy your own).</span></td><td class="p">R989</td><td class="p">~R12,100</td></tr>
       </tbody>
     </table>
-    <p style="margin:10px 0 0;font-size:12.5px;color:var(--ink-soft)"><b>100/100 if you want more upload:</b> RSAWEB R797 for 2 months then R995 · MWEB R879 for 90 days then R1,029 · Vox R909 then R999 · Webafrica <b>R959</b> · Afrihost R997 · Cool Ideas R1,079.<br><b>The Nest's read:</b> the cheapest and dearest deals are only ~R1,500 a year apart, and the "cheap" ones are cheap for 2–3 months, then come with a cancellation catch. <b>Afrihost is still the best all-rounder</b> (flat price, router you keep, unthrottled). Webafrica (R879) is the cheapest flat price if you're sure you'll stay a year.</p>
+    <p style="margin:10px 0 0;font-size:var(--t-label);color:var(--ink-soft)"><b>100/100 if you want more upload:</b> RSAWEB R797 for 2 months then R995 · MWEB R879 for 90 days then R1,029 · Vox R909 then R999 · Webafrica <b>R959</b> · Afrihost R997 · Cool Ideas R1,079.<br><b>The Nest's read:</b> the cheapest and dearest deals are only ~R1,500 a year apart, and the "cheap" ones are cheap for 2–3 months, then come with a cancellation catch. <b>Afrihost is still the best all-rounder</b> (flat price, router you keep, unthrottled). Webafrica (R879) is the cheapest flat price if you're sure you'll stay a year.</p>
   </div>
 
   <div class="panel" style="margin-top:14px">
-    <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink);margin-bottom:6px">✅ Steps, in order (tap to tick)</div>
+    <div style="font-family:var(--font-heading);font-weight:600;font-size:var(--t-body);color:var(--home-ink);margin-bottom:6px">✅ Steps, in order (tap to tick)</div>
     <ul class="todos">
       <li class="done"><span class="box">✓</span><span class="txt">Fibre network confirmed: Evotel. Done, 30 Oct.</span></li>
       <li data-tick="w-cancel"><span class="box"></span><span class="txt">Cancel MWeb now <small>One full calendar month's notice, so you'll likely pay November too. Screenshot the cancellation. Dispute any later charges with MWeb first, then reverse the debit order through Capitec.</small></span></li>
@@ -155,8 +155,8 @@
   <div class="foot">WIFI · ISP prices from each ISP's own site, re-checked 20 Oct (stealth browser) · re-check before ordering · The Nest</div>
 </div>
 
-<script src="nest.js?v=20261112c"></script>
+<script src="nest.js?v=20261126-system"></script>
 <script src="room-data.js?v=20261126-compact"></script><script src="item-status.js"></script><script src="item-surfaces.js"></script>
-<script src="room-jump.js?v=20261126-status"></script>
+<script src="room-jump.js?v=20261126-system"></script>
 </body>
 </html>

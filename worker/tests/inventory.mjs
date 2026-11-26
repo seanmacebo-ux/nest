@@ -68,7 +68,9 @@ delete choices[M.optionKey(recommended,recommended.o[1])];
 assert.equal(new Set(canonical.map(x=>x.id)).size,canonical.length);
 assert.equal(Object.values(M.summary().counts).reduce((a,b)=>a+b,0),canonical.length);
 vm.runInContext(read('overview.js'),ctx);await new Promise(resolve=>setTimeout(resolve,0));
-assert.match(nodes['views-switcher'].innerHTML,/How this works: Need → Considering → Bought/);
+assert.doesNotMatch(nodes['views-switcher'].innerHTML,/How this works/);
+assert.match(nodes['status-legend'].innerHTML,/<details class="status-help"><summary>How this works<\/summary>/);
+assert.match(nodes['status-legend'].innerHTML,/Need<\/span> →/);
 assert.doesNotMatch(nodes['views-switcher'].innerHTML,/Decided|data-view="decided"/);
 assert.equal((nodes['views-switcher'].innerHTML.match(/<button /g)||[]).length,4);
 for(const name of ['Coffee table']) {
@@ -88,7 +90,8 @@ for(const view of ['need','considering','bought','all']) {
 }
 // Shopping uses the same canonical inventory, grouped by status.
 document.body.dataset.overview='shopping';vm.runInContext(read('overview.js'),ctx);await new Promise(resolve=>setTimeout(resolve,0));
-assert.equal((nodes.overview.innerHTML.match(/class="summary-item"/g)||[]).length,canonical.length);
+assert.equal((nodes.overview.innerHTML.match(/class="summary-item shopping-item"/g)||[]).length,canonical.length);
+assert.equal(nodes['status-legend'].innerHTML,'','Shopping headings already explain statuses');
 for(const status of ['need','considering','bought'])assert.match(nodes.overview.innerHTML,new RegExp(M.label(status)+' · '+M.summary().counts[status]));
 vm.runInContext(read('item-surfaces.js'),ctx);
 for(const [status,n] of Object.entries(M.summary().counts))assert.ok(nodes['home-inventory'].innerHTML.includes(n+' '+M.label(status)));

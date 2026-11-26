@@ -59,7 +59,11 @@ window.NEST = {
   },
   _chip() {
     const el = document.getElementById('nest-sync-status');
-    if (el) el.textContent = Object.keys(this._out()).length ? 'Not synced yet' : this._reachable ? 'Synced' : 'Saved on this phone';
+    if (el) {
+      const pending = Object.keys(this._out()).length > 0;
+      el.textContent = pending ? 'Not synced yet' : this._reachable ? 'Synced' : 'Saved on this phone';
+      el.dataset.state = !pending && this._reachable ? 'synced' : 'local';
+    }
   },
   // Apply only this phone's changes to the current server value after a conflict.
   // Missing object properties represent removals, including unticked tasks.
@@ -245,8 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (cur && nin.scrollWidth > nin.clientWidth) nin.scrollLeft += cur.getBoundingClientRect().left - nin.getBoundingClientRect().left - (nin.clientWidth - cur.offsetWidth) / 2;
   const chip = document.createElement('small');
   chip.id = 'nest-sync-status'; chip.setAttribute('role', 'status');
-  chip.style.cssText = 'display:block;text-align:right;color:var(--ink-soft);font-size:11px;margin:8px 18px';
-  document.querySelector('.nav')?.after(chip);
+  nin?.append(chip);
   NEST.wire(); NEST._chip(); NEST._pull();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) NEST._pull(); });
   window.addEventListener('focus', () => NEST._pull());

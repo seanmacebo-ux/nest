@@ -17,14 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261125-views">
+<link rel="stylesheet" href="style.css?v=20261126-system">
 <style>
   .zonekey { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .zk { font-size: 12.5px; font-weight: 600; padding: 8px 13px; border-radius: var(--r-md); display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); }
+  .zk { font-size: var(--t-label); font-weight: 600; padding: 8px 13px; border-radius: var(--r-md); display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); }
   .zk.ok { background: var(--home-soft); color: var(--home-ink); }
   .zk.mid { background: var(--car-soft); color: var(--car-ink); }
   .zk.far { background: var(--red-soft); color: var(--red); }
-  .ub { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: var(--r-md); letter-spacing: .03em; }
+  .ub { font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); font-weight: 600; padding: 3px 8px; border-radius: var(--r-md); letter-spacing: .03em; }
   .ub.ok { background: var(--home-soft); color: var(--home-ink); }
   .ub.mid { background: var(--car-soft); color: var(--car-ink); }
   .ub.far { background: var(--red-soft); color: var(--red); }
@@ -32,29 +32,29 @@
   .cyclegroup { margin-top: 28px; }
   .cyclegroup.hide { display: none; }
   .cyclehead { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
-  .cyclehead h4 { font-family: "Bricolage Grotesque", serif; font-weight: 600; font-size: 19px; margin: 0; color: var(--home-ink); }
-  .cyclecount { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
-  .cyclenote { font-size: 12px; color: var(--ink-soft); margin: 7px 0 14px; line-height: 1.45; }
+  .cyclehead h4 { font-family: var(--font-heading); font-weight: 600; font-size: var(--t-h3); margin: 0; color: var(--home-ink); }
+  .cyclecount { font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+  .cyclenote { font-size: var(--t-label); color: var(--ink-soft); margin: 7px 0 14px; line-height: 1.45; }
   .hunt { margin-top: 34px; }
-  .hunt h4 { font-family: "Bricolage Grotesque", serif; font-weight: 600; font-size: 20px; margin: 0 0 4px; color: var(--home-ink); }
+  .hunt h4 { font-family: var(--font-heading); font-weight: 600; font-size: var(--t-h3); margin: 0 0 4px; color: var(--home-ink); }
   .huntgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 14px; }
   @media (max-width: 780px) { .huntgrid { grid-template-columns: 1fr; } }
-  .hcol { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 20px; box-shadow: var(--shadow); }
-  .hcol h5 { margin: 0 0 12px; font-size: 14px; }
+  .hcol { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-4); box-shadow: var(--shadow); }
+  .hcol h5 { margin: 0 0 12px; font-size: var(--t-body-s); }
   .hlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
   .hlist a { text-decoration: none; display: block; }
-  .hlist .nm { font-weight: 600; font-size: 13.5px; }
+  .hlist .nm { font-weight: 600; font-size: var(--t-body-s); }
   .hlist .nm .arr { color: var(--home); font-family: "Figtree", system-ui, sans-serif; }
-  .hlist .dd { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .hlist .dd { font-size: var(--t-label); color: var(--ink-soft); margin-top: 2px; }
   .hlist a:hover .nm { text-decoration: underline; }
   .cx-units { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
   @media (max-width: 480px) { .cx-units { grid-template-columns: 1fr; } }
   .cx-unit { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px; }
-  .cx-who { font-size: 13px; font-weight: 600; color: var(--home-ink); }
-  .cx-spec { font-size: 12px; color: var(--ink-soft); margin: 4px 0 8px; line-height: 1.4; }
-  .cx-total { margin-top: 10px; font-family: "Figtree", system-ui, sans-serif; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .cx-who { font-size: var(--t-label); font-weight: 600; color: var(--home-ink); }
+  .cx-spec { font-size: var(--t-label); color: var(--ink-soft); margin: 4px 0 8px; line-height: 1.4; }
+  .cx-total { margin-top: 10px; font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); font-weight: 600; color: var(--ink); }
 </style>
-<link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-system">
 </head>
 <body data-tone="travel">
 <header class="nav"></header>
@@ -78,7 +78,7 @@
   </div>
 
   <details class="note" style="border-left:3px solid var(--good);margin:0 0 20px" id="baker-rd">
-    <summary style="cursor:pointer;font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:18px;min-height: 48px;display:flex;align-items:center">🏠 Where you live now: Unit 30, Victoria Square ▾</summary>
+    <summary style="cursor:pointer;font-family:var(--font-heading);font-weight:600;font-size:var(--t-h3);min-height: 48px;display:flex;align-items:center">🏠 Where you live now: Unit 30, Victoria Square ▾</summary>
     <p><b>📍 Address:</b> Unit 30, 114 Victoria Square, Eden Glen, Edenvale, 1613. Use this full line for couriers, Afrihost, SABC and the bank.</p>
     <p><b>The deal:</b> R11,900 a month, 1 Nov 2026 to 31 Oct 2027. 3-bed. Prepaid electricity and water. No pets. Josh is the tenant; private landlord Itumeleng Nthite. Lease allows anchoring wardrobes and drawers to the wall (fill the holes when you leave).</p>
     <p><b>Living there:</b> working from home and Mishka's courier deliveries are fine; just no shop or walk-in office. Mom is staying with you (11 Nov).</p>
@@ -157,7 +157,7 @@
   <div class="foot">APARTMENTS · last sweep 21 Nov 2026 (Property24, MyProperty and agency sites, every card opened in the stealth browser) · cards older than a month drop off on their own · The Nest</div>
 </div>
 
-<script src="nest.js?v=20261112c"></script>
+<script src="nest.js?v=20261126-system"></script>
 <script>
 // ===== One data model. Every listing is a card with a `cycle` date. =====
 // Newest cycle renders on top; anything older than MAXAGE days auto-drops.
@@ -251,9 +251,9 @@ const cyLabel=iso=>{const d=new Date(iso);return d.getDate()+' '+MON[d.getMonth(
 const card=f=>`
   <div class="cc ${f.pick?'pick':''}" data-dk="flat|${f.url}" data-dl="${f.name} (${f.area}), ${f.rent}" data-st="${f.st||''}" data-side="${f.s}" data-uber="${f.u}" data-floor="${f.g?'g':'u'}" data-garden="${f.garden?'1':'0'}">
     <div class="cc-top"><span class="brand">${f.area}</span><span class="ub ${f.u}">${f.u==='ok'?'🚶 ~R2–3k':f.u==='mid'?'🚗 ~R4–6k':'🛑 R8k+ Uber'}</span></div>
-    <div class="model" style="font-size:16px">${f.name} ${f.pick?'<span class="star">★</span>':''}</div>
+    <div class="model" style="font-size:var(--t-body)">${f.name} ${f.pick?'<span class="star">★</span>':''}</div>
     <div class="price">${f.rent}<small>${f.spec} · ${f.fl}</small></div>
-    <p style="font-size:12.5px;color:var(--ink-soft);margin:11px 0 0;line-height:1.45">${f.desc}</p>
+    <p style="font-size:var(--t-label);color:var(--ink-soft);margin:11px 0 0;line-height:1.45">${f.desc}</p>
     <div class="cardlinks"><a class="clink see" style="flex:1" href="${f.url}" target="_blank" rel="noopener noreferrer">View listing ↗</a></div>
     <div class="dec"></div>
   </div>`;

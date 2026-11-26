@@ -20,32 +20,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261125-views">
+<link rel="stylesheet" href="style.css?v=20261126-system">
 <style>
-  .lt { width: 100%; border-collapse: collapse; margin: 11px 0 0; font-size: 13px; }
-  .lt th { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .lt { width: 100%; border-collapse: collapse; margin: 11px 0 0; font-size: var(--t-label); }
+  .lt th { font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
   .lt td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .lt tr:last-child td { border-bottom: none; }
   .lt .p { font-family: "Figtree", system-ui, sans-serif; font-weight: 600; color: var(--car-ink); white-space: nowrap; }
   .lt .nm { font-weight: 600; }
-  .lt .wy { color: var(--ink-soft); font-size: 12px; display: block; margin-top: 3px; line-height: 1.45; }
+  .lt .wy { color: var(--ink-soft); font-size: var(--t-label); display: block; margin-top: 3px; line-height: 1.45; }
   .lt tr.best td { background: var(--good-soft); }
   .lt tr.no td { opacity: .7; }
   .todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  .todos li { display: flex; gap: 11px; align-items: flex-start; font-size: 14.5px; padding: 9px 8px; border-radius: var(--r-sm); }
+  .todos li { display: flex; gap: 11px; align-items: flex-start; font-size: var(--t-body); padding: 9px 8px; border-radius: var(--r-sm); }
   .todos li:hover { background: var(--surface-2); }
   .todos .box { flex: none; width: 18px; height: 18px; border-radius: var(--r-sm); border: 2px solid var(--accent); margin-top: 1px; }
-  .todos .txt small { display: block; color: var(--ink-soft); font-size: 12.5px; }
+  .todos .txt small { display: block; color: var(--ink-soft); font-size: var(--t-label); }
   .speed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
   @media (max-width: 600px) { .speed { grid-template-columns: 1fr; } }
   .sp { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 14px; }
-  .sp .k { font-family: "Figtree", system-ui, sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
-  .sp .v { font-family: "Bricolage Grotesque", serif; font-weight: 600; font-size: 26px; margin-top: 4px; color: var(--home); }
+  .sp .k { font-family: "Figtree", system-ui, sans-serif; font-size: var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .sp .v { font-family: var(--font-heading); font-weight: 600; font-size: var(--t-h2); margin-top: 4px; color: var(--home); }
   .sp .v.bad { color: var(--red); }
-  .sp .s { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
-  @media (max-width: 600px) { .lt { font-size: 12px; } .lt .p { white-space: normal; } .lt td { padding: 9px 5px; } }
+  .sp .s { font-size: var(--t-label); color: var(--ink-soft); margin-top: 2px; }
+  @media (max-width: 600px) { .lt { font-size: var(--t-label); } .lt .p { white-space: normal; } .lt td { padding: 9px 5px; } }
 </style>
-<link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-system">
 </head>
 <body data-tone="shopping">
 <header class="nav"></header>
@@ -57,7 +57,7 @@
     <h1>The <em>Findings</em>.</h1>
     <p class="sub">Every check and calculation behind the picks, with the maths shown and links to the sources. Each room's options link back here. Prices change, so each section says when it was checked.</p>
   </header>
-  <nav class="jump" style="display:flex;flex-wrap:wrap;gap:6px;margin:16px 0">
+  <nav class="source-chips" aria-label="Research topics">
     <a class="tab" href="#prices">🔁 Price re-check</a><a class="tab" href="#minipc">💻 Mini PC import</a><a class="tab" href="#weddell">💧 Weddell / Desertcart</a><a class="tab" href="#projector">📽️ Projector</a><a class="tab" href="#blinds">🪟 Blinds</a><a class="tab" href="#shower">🚿 Shower head</a><a class="tab" href="#fibre">🛜 Fibre</a><a class="tab" href="#books">📚 Books + papers</a><a class="tab" href="#water">💧 Mineral water</a>
   </nav>
 
@@ -79,7 +79,7 @@
       <tr><td><span class="nm">5 more moved by R1–R10</span><span class="wy">Rustic bedside table, 2 cast iron sets, suction blind, seat cushion, pleated blind.</span></td><td class="p">—</td><td class="p">—</td></tr>
       <tr class="no"><td><span class="nm">Mellerware Breeze pedestal fan</span></td><td class="p">R599</td><td class="p">❌ out of stock</td></tr>
     </tbody></table>
-    <p class="fine" style="font-size:12.5px;color:var(--ink-soft)">Method: Takealot's own product data for each item, using the price of the offer Takealot shows by default. Other shops (Decofurn, Wootware, Evetech and so on) weren't re-checked in this pass.</p>
+    <p class="fine" style="font-size:var(--t-label);color:var(--ink-soft)">Method: Takealot's own product data for each item, using the price of the offer Takealot shows by default. Other shops (Decofurn, Wootware, Evetech and so on) weren't re-checked in this pass.</p>
   </div>
 
   <div class="panel" id="minipc" style="margin-top:14px">
@@ -88,8 +88,8 @@
     <p><b>Finding:</b> only the <b>M6 Ultra</b> comes out cheaper to import. The bigger ones cost the same or more once VAT is added.</p>
     <p><b>The maths:</b> landed price = (US$ price × R16.94) + import VAT + about R300 courier fee. SARS charges VAT on the <b>customs value plus 10%</b>, at 15%, so the VAT is <b>16.5% of the price</b> (15% × 1.10). Computers are normally duty-free, so no duty is added.</p>
     <table class="lt"><thead><tr><th>Model · working</th><th>Landed</th><th>In SA</th><th>Import</th></tr></thead><tbody><tr class="best"><td><span class="nm">M6 Ultra 32GB/1TB</span><span class="wy">$679.99 × R16.94 = R11,519 · + VAT R1,901 · + R300 courier</span></td><td class="p">R13,700</td><td class="p">R15,499</td><td class="p">saves R1,800</td></tr><tr class="best"><td><span class="nm">M6 Ultra 16GB/512GB</span><span class="wy">$499.99 × R16.94 = R8,470 · + VAT R1,398 · + R300 courier</span></td><td class="p">R10,150</td><td class="p">R11,999</td><td class="p">saves R1,850</td></tr><tr class="no"><td><span class="nm">K8 Plus 32GB/1TB</span><span class="wy">$919.99 × R16.94 = R15,585 · + VAT R2,571 · + R300 courier</span></td><td class="p">R18,450</td><td class="p">R17,999</td><td class="p">+R450</td></tr><tr class="no"><td><span class="nm">K12 32GB/1TB</span><span class="wy">$919.99 × R16.94 = R15,585 · + VAT R2,571 · + R300 courier</span></td><td class="p">R18,450</td><td class="p">R16,999</td><td class="p">+R1,450</td></tr><tr class="no"><td><span class="nm">K11 32GB/1TB</span><span class="wy">$999.99 × R16.94 = R16,940 · + VAT R2,795 · + R300 courier</span></td><td class="p">R20,050</td><td class="p">R17,999</td><td class="p">+R2,050</td></tr></tbody></table>
-    <p style="font-size:12.5px;color:var(--ink-soft)"><b>Not included:</b> GMKtec's shipping cost (only shown at checkout). The R300 courier fee is an estimate. The 0% duty on computers is the usual rate, but I didn't check it on SARS's tariff book. A warranty claim means sending it back overseas.<br>
-    <b>Sources:</b> <a href="https://www.gmktec.com/products/amd-ryzen-5-7640hs-mini-pc-nucbox-m6-ultra" target="_blank" rel="noopener">GMKtec store prices</a> (read 17 Nov, store ships to South Africa) · <a href="https://www.x-rates.com/calculator/?from=USD&to=ZAR&amount=1" target="_blank" rel="noopener">US$1 = R16.94 (x-rates, 17 Nov)</a> · <a href="https://www.sars.gov.za/faq/faq-how-is-vat-calculated-on-imported-goods/" target="_blank" rel="noopener">SARS: how import VAT is calculated</a> · SA prices from the <a href="office.html#mini-pc">Office page</a> (Wootware).</p>
+    <p style="font-size:var(--t-label);color:var(--ink-soft)"><b>Not included:</b> GMKtec's shipping cost (only shown at checkout). The R300 courier fee is an estimate. The 0% duty on computers is the usual rate, but I didn't check it on SARS's tariff book. A warranty claim means sending it back overseas.<br>
+    <b>Sources:</b> <span class="source-chips"><a href="https://www.gmktec.com/products/amd-ryzen-5-7640hs-mini-pc-nucbox-m6-ultra" target="_blank" rel="noopener">GMKtec store prices</a> (read 17 Nov, store ships to South Africa) · <a href="https://www.x-rates.com/calculator/?from=USD&to=ZAR&amount=1" target="_blank" rel="noopener">US$1 = R16.94 (x-rates, 17 Nov)</a><a href="https://www.sars.gov.za/faq/faq-how-is-vat-calculated-on-imported-goods/" target="_blank" rel="noopener">SARS: how import VAT is calculated</a></span> · SA prices from the <a href="office.html#mini-pc">Office page</a> (Wootware).</p>
   </div>
 
   <div class="panel" id="weddell" style="margin-top:14px">
@@ -101,7 +101,7 @@
       <li><b>Amazon.co.za:</b> VAT and delivery are included, and Amazon's A-to-z Guarantee covers it. It's sold by DesertcartZA, arriving 1–4 Dec.</li>
       <li><b>Price per filter:</b> genuine 3+1 = R2,641 ÷ 4 = <b>R660</b> · genuine 2+2 = R2,346 ÷ 4 = <b>R587</b> · compatible BFLEPATI 2+2 = R1,378 ÷ 4 = <b>R345</b>, plus shipping and possibly VAT. Compatible filters aren't NSF-certified.</li>
     </ul>
-    <p style="font-size:12.5px;color:var(--ink-soft)"><b>Couldn't check:</b> Desertcart's product pages block bots, even in real Chrome, so the actual checkout total is unknown. Test it on your phone, with the Edenvale address.<br><b>Sources:</b> <a href="https://www.desertcart.co.za/support/shipping" target="_blank" rel="noopener">Desertcart shipping policy</a> · <a href="https://www.desertcart.co.za/support/return" target="_blank" rel="noopener">Desertcart returns (store credit only)</a> · <a href="https://www.amazon.co.za/dp/B0DK127QW1" target="_blank" rel="noopener">Amazon 3+1 listing</a> · <a href="https://www.sars.gov.za/faq/faq-how-is-vat-calculated-on-imported-goods/" target="_blank" rel="noopener">SARS import VAT</a> · options on the <a href="bathroom.html">Bathroom page</a>.</p>
+    <p style="font-size:var(--t-label);color:var(--ink-soft)"><b>Couldn't check:</b> Desertcart's product pages block bots, even in real Chrome, so the actual checkout total is unknown. Test it on your phone, with the Edenvale address.<br><b>Sources:</b> <span class="source-chips"><a href="https://www.desertcart.co.za/support/shipping" target="_blank" rel="noopener">Desertcart shipping policy</a><a href="https://www.desertcart.co.za/support/return" target="_blank" rel="noopener">Desertcart returns (store credit only)</a><a href="https://www.amazon.co.za/dp/B0DK127QW1" target="_blank" rel="noopener">Amazon 3+1 listing</a><a href="https://www.sars.gov.za/faq/faq-how-is-vat-calculated-on-imported-goods/" target="_blank" rel="noopener">SARS import VAT</a></span> · options on the <a href="bathroom.html">Bathroom page</a>.</p>
   </div>
 
   <div class="panel" id="projector" style="margin-top:14px">
@@ -111,7 +111,7 @@
       <li><b>Light:</b> even 3,600 lumens washes out on a plain painted wall in daylight. A grey light-rejecting (ALR) screen is what makes UST work with light in the room. Takealot doesn't sell one.</li>
       <li><b>Honest comparison:</b> a <b>Hisense 85" E7Q TV is R14,999</b> (4.7★, 23 reviews). That's about half the PL2, and better in a bright room.</li>
     </ul>
-    <p style="font-size:12.5px;color:var(--ink-soft)"><b>Sources:</b> brightness and prices from each Takealot listing (17 Nov). Options are on the <a href="bedroom.html#projector">Bedroom page</a>.</p>
+    <p style="font-size:var(--t-label);color:var(--ink-soft)"><b>Sources:</b> brightness and prices from each Takealot listing (17 Nov). Options are on the <a href="bedroom.html#projector">Bedroom page</a>.</p>
   </div>
 
   <div class="panel" id="blinds" style="margin-top:14px">
@@ -123,7 +123,7 @@
       <li><b>Stick-on blackout, size M</b> (1.45m × 2m): the width matches exactly. Trim the length to about 90cm. <b>R679</b>.</li>
       <li><b>Spring rod</b> (110–200cm) fits 145. But the café curtains are 123cm long, which is 123 − 88 = <b>35cm too long</b>.</li>
     </ul>
-    <p style="font-size:12.5px;color:var(--ink-soft)">Options are on the <a href="bedroom.html#blinds">Bedroom page</a>.</p>
+    <p style="font-size:var(--t-label);color:var(--ink-soft)">Options are on the <a href="bedroom.html#blinds">Bedroom page</a>.</p>
   </div>
 
   <div class="panel" id="shower" style="margin-top:14px">
@@ -152,11 +152,11 @@
       <tr class="no"><td><span class="nm">Ah Che Bello (Paarl / Karkloof)</span><span class="wy">Glass only (750ml and 440ml), still and sparkling, natural mineral water. Its website shows <b>no mineral analysis at all</b>. The report doesn't give one either, it only says it's "on the label". Not verified.</span></td><td class="p">❓ no numbers</td></tr>
       <tr><td><span class="nm">S.Pellegrino · Gerolsteiner</span><span class="wy">Both brands' sites were down or wouldn't load for browser-kit, so not verified today. Read the analysis off the bottle.</span></td><td class="p">❔ not checked</td></tr>
     </tbody></table>
-    <p style="font-size:12.5px;color:var(--ink-soft)"><b>Other problems with the report:</b> its checklist says "four markers" but only lists three. pH and TDS aren't proportional, so "TDS vs pH ratio" isn't a real test. "Verified typical lab analyses" overstates it: two brands have no published numbers. <b>Best local pick for calcium + magnesium: Aquamine</b>, from a spring at Muldersdrift, Gauteng. Ask them for a current analysis.<br><b>Sources:</b> <a href="https://aquamine.co.za/products.html" target="_blank" rel="noopener">Aquamine analysis</a> · <a href="https://africqua.co.za/whats-in-the-water/" target="_blank" rel="noopener">Africqua analysis</a> · <a href="https://mountainfalls.co.za/" target="_blank" rel="noopener">Mountain Falls</a> · <a href="https://chebello.co.za" target="_blank" rel="noopener">Che Bello</a>.</p>
+    <p style="font-size:var(--t-label);color:var(--ink-soft)"><b>Other problems with the report:</b> its checklist says "four markers" but only lists three. pH and TDS aren't proportional, so "TDS vs pH ratio" isn't a real test. "Verified typical lab analyses" overstates it: two brands have no published numbers. <b>Best local pick for calcium + magnesium: Aquamine</b>, from a spring at Muldersdrift, Gauteng. Ask them for a current analysis.<br><b>Sources:</b> <span class="source-chips"><a href="https://aquamine.co.za/products.html" target="_blank" rel="noopener">Aquamine analysis</a><a href="https://africqua.co.za/whats-in-the-water/" target="_blank" rel="noopener">Africqua analysis</a><a href="https://mountainfalls.co.za/" target="_blank" rel="noopener">Mountain Falls</a><a href="https://chebello.co.za" target="_blank" rel="noopener">Che Bello</a></span>.</p>
   </div>
 
   <div class="foot">FINDINGS · every number here was checked on 17 Nov 2026 with browser-kit unless it says otherwise · The Nest</div>
 </div>
-<script src="nest.js?v=20261112c"></script>
+<script src="nest.js?v=20261126-system"></script>
 </body>
 </html>

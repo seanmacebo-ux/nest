@@ -174,6 +174,19 @@ try {
     }
     await sean.locator('[data-filter=all]').click();
     assert.equal(await sean.locator('.rejected[open]').count(),0);
+    for(const item of await sean.locator('.room-item:has(> .opts)').all()) {
+      const options=item.locator(':scope > .opts > .opt');
+      const visible=await options.evaluateAll(es=>es.filter(e=>!e.hidden).length);
+      assert.equal(visible,Math.min(3,await options.count()));
+      const toggle=item.locator('.option-toggle');
+      if(await options.count()>3) {
+        await toggle.click();
+        assert.equal(await options.evaluateAll(es=>es.every(e=>!e.hidden)),true);
+        await toggle.click();
+        assert.equal(await options.evaluateAll(es=>es.filter(e=>!e.hidden).length),3);
+      }
+    }
+
     if(await sean.locator('[data-cmp]:visible').count()) {
       await sean.locator('[data-cmp]:visible').first().click();
       assert.equal(await sean.locator('.cmp-ov').isVisible(),true);

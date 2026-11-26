@@ -89,6 +89,8 @@
     mark(a);
   });
   window.addEventListener('scroll', schedule, {passive: true});
+  window.addEventListener('nest:layout', schedule);
+  new ResizeObserver(schedule).observe(document.querySelector('.wrap'));
   window.addEventListener('resize', () => { measure(); schedule(); });
   new ResizeObserver(() => { measure(); schedule(); }).observe(nav);
   window.addEventListener('nest:choices', refresh);

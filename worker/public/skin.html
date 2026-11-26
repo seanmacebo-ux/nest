@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261125-views">
+<link rel="stylesheet" href="style.css?v=20261126-system">
 <style>
   .skin-list { margin: 0; padding-left: 20px; }
   .skin-list li { margin: 10px 0; }
@@ -27,39 +27,39 @@
   .skin-tick { display: flex; align-items: flex-start; gap: 12px; min-height: 48px; padding: 8px 0; }
   .skin-tick .box { flex: 0 0 22px; height: 22px; border: 2px solid var(--line); border-radius: var(--r-sm); margin-top: 2px; }
   .skin-tick .txt { flex: 1; min-width: 0; }
-  .skin-tick small, .skin-muted { display: block; color: var(--ink-soft); font-size: 13px; }
-  .skin-date, .skin-note { display: block; width: 100%; max-width: 100%; min-width: 0; padding: 12px; margin: 8px 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 16px; }
+  .skin-tick small, .skin-muted { display: block; color: var(--ink-soft); font-size: var(--t-label); }
+  .skin-date, .skin-note { display: block; width: 100%; max-width: 100%; min-width: 0; padding: 12px; margin: 8px 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink); font: inherit; font-size: var(--t-body); }
   .skin-note { min-height: 88px; resize: vertical; }
-  .skin-label { display: block; font-size: 13px; font-weight: 600; margin-top: 12px; }
+  .skin-label { display: block; font-size: var(--t-label); font-weight: 600; margin-top: 12px; }
   .skin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
   .skin-actions button { min-height: 48px; padding: 10px 18px; background: var(--surface-2); color: var(--ink); font: inherit; cursor: pointer; }
   .skin-entry-note { white-space: pre-wrap; overflow-wrap: anywhere; }
 
   .skin-card { margin: 18px 0; padding: 0; overflow: hidden; }
-  .skin-card > summary { padding: 20px; cursor: pointer; min-height: 64px; }
-  .skin-card summary h2 { display: inline; font-size: clamp(19px, 4.8vw, 25px); line-height: 1.25; }
+  .skin-card > summary { padding: var(--s-4); cursor: pointer; min-height: 64px; }
+  .skin-card summary h2 { display: inline; font-size: var(--t-h2); line-height: 1.25; }
   .skin-card summary .skin-muted { margin: 8px 0 0 18px; }
-  .skin-body { padding: 0 20px 20px; overflow-wrap: anywhere; }
-  .skin-body h3 { margin: 24px 0 8px; font-size: 18px; line-height: 1.4; }
-  .skin-evidence,.skin-phase { display: inline-block; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 8px; font-size: 12px; font-weight: 700; background: var(--surface-2); }
+  .skin-body { padding: 0 var(--s-4) var(--s-4); overflow-wrap: anywhere; }
+  .skin-body h3 { margin: 24px 0 8px; font-size: var(--t-h3); line-height: 1.4; }
+  .skin-evidence,.skin-phase { display: inline-block; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 8px; font-size: var(--t-label); font-weight: 700; background: var(--surface-2); }
   .skin-body blockquote { margin: 18px 0; padding: 12px 14px; border-left: 4px solid var(--accent); background: var(--surface-2); }
-  .skin-body cite { display: block; margin-top: 8px; font-size: 13px; font-style: normal; }
+  .skin-body cite { display: block; margin-top: 8px; font-size: var(--t-label); font-style: normal; }
   .skin-product { border-top: 2px solid var(--line); margin-top: 24px; padding-top: 22px; }
   .skin-product h3 { margin-top: 10px; }
   .skin-options { list-style: none; margin: 0; padding: 0; }
   .skin-options li { padding: 12px; margin: 10px 0; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); }
   .skin-options a { display: flex; align-items: center; min-height: 48px; line-height: 1.4; font-weight: 700; }
   .skin-options b,.skin-options small { display: block; margin-top: 6px; }
-  .skin-options small,.skin-store small { color: var(--ink-soft); font-size: 13px; }
+  .skin-options small,.skin-store small { color: var(--ink-soft); font-size: var(--t-label); }
   .skin-store { display: grid; gap: 8px; margin: 18px 0; }
   .skin-store a { min-height: 48px; display: flex; align-items: center; }
-  .skin-store-note { font-size: 14px; }
+  .skin-store-note { font-size: var(--t-body-s); }
   .skin-store-note a { display: inline-block; padding: 10px 2px; }
   .skin-sources { text-align: left; overflow-wrap: anywhere; }
   .skin-sources summary { padding: 12px 0; cursor: pointer; }
   .skin-sources li { margin: 12px 0; }
 </style>
-<link rel="stylesheet" href="vibrancy.css?v=20261125-design2">
+<link rel="stylesheet" href="vibrancy.css?v=20261126-system">
 </head>
 <body data-tone="health">
 <header class="nav"></header>
@@ -461,7 +461,7 @@
 </ul></details>
 <p>Not medical advice; check with your prescriber.</p></footer>
 </main>
-<script src="nest.js?v=20261112c"></script>
+<script src="nest.js?v=20261126-system"></script>
 <script src="skin.js?v=20261125c"></script>
 </body>
 </html>
