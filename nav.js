@@ -4,7 +4,7 @@
   if (!top) return;
   const app = !/github\.io$/.test(location.hostname);
   const current = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
-  const rooms = ['lounge', 'bedroom', 'kitchen', 'bathroom', 'office', 'water', 'wifi'];
+  const rooms = ['lounge', 'bedroom', 'kitchen', 'bathroom', 'office', 'water', 'wifi', 'homelab'];
   const titles = {index:'Home', rooms:'Rooms', list:'Shopping', decided:'Overview', ask:'Ask Claude', tracker:'Tracker', findings:'Findings', medical:'Medical aid', skin:'Skin', cars:'Cars', apartments:'Apartments', tax:'Taxes', recovery:'Post-pregnancy', plans:'Medical plans', ...Object.fromEntries(rooms.map(x=>[x,x==='wifi'?'WiFi':x[0].toUpperCase()+x.slice(1)]))};
   top.className = 'nav app-topbar';
   top.innerHTML = '<div class="nav-in">' + (titles[current] || 'The Nest') + '</div>';
@@ -44,7 +44,8 @@
       ['bathroom', 'Bathroom', 'Daily essentials', '🛁'],
       ['office', 'Office', 'Work & streaming', '💻'],
       ['water', 'Water', 'Drink & filter', '💧'],
-      ['wifi', 'WiFi', 'Get connected', '📶']
+      ['wifi', 'WiFi', 'Get connected', '📶'],
+      ['homelab', 'Homelab', 'Home server project', '🖥️']
     ]],
     ['Life', 'life', 'Look after the bigger things', [
       ['medical', 'Medical aid', 'Cover & care', '🩺'],

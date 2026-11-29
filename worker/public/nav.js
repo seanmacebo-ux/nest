@@ -1,5 +1,6 @@
 // Shared app shell. Only this branch is deployed to the private Worker.
 (() => {
+<<<<<<< HEAD
   const top = document.querySelector('.nav');
   if (!top) return;
   const app = !/github\.io$/.test(location.hostname);
@@ -14,6 +15,46 @@
     Rooms:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
     Overview:'<path d="m5 12 4 4L19 6"/>', Ask:'<path d="M21 11a8 8 0 0 1-8 8H7l-4 3V11a9 9 0 0 1 18 0Z"/>',
     More:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'
+=======
+  const nav = document.querySelector('.nav'), inner = nav && nav.querySelector('.nav-in');
+  if (!inner) return;
+  const tabs = [...inner.querySelectorAll('a.tab')];
+  if (!tabs.length) return;
+  // A phone can hold an old cached style.css: without the menu styling, keep the plain tab bar.
+  if (getComputedStyle(document.documentElement).getPropertyValue('--nav-v').trim() !== '2') return;
+  const ICON = { 'Plan': '🗺️', 'Tracker': '📈', 'Lounge': '🛋️', 'Bedroom': '🛏️', 'Bathroom': '🛁', 'Water': '💧', 'Kitchen': '🍳', 'Office': '💻', 'Medical aid': '🩺', 'Cars': '🚗', 'Apartments': '🏡',
+    'Furniture': '🛋️', 'Bedding': '🛏️', 'Kitchen': '🍳', 'WiFi': '🛜', 'Homelab': '🖥️', 'Post-pregnancy': '💛', 'Laptop': '💻', 'Decided': '✅', 'Findings': '🧾' };
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'menubtn';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'navpanel');
+  btn.innerHTML = '<span aria-hidden="true">☰</span> Menu';
+
+  const panel = document.createElement('div');
+  panel.className = 'navpanel';
+  panel.id = 'navpanel';
+  panel.hidden = true;
+  tabs.forEach(t => {
+    const a = document.createElement('a');
+    a.href = t.getAttribute('href');
+    a.className = 'navtile';
+    const name = t.textContent.trim();
+    a.innerHTML = '<span class="ni" aria-hidden="true">' + (ICON[name] || '•') + '</span><span>' + name + '</span>';
+    if (t.hasAttribute('aria-current')) a.setAttribute('aria-current', 'page');
+    panel.appendChild(a);
+  });
+
+  inner.querySelector('.brandmark').after(btn);
+  nav.appendChild(panel);
+  nav.classList.add('js-menu');
+
+  const set = open => {
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    nav.classList.toggle('open', open);
+>>>>>>> main
   };
   const bar = document.createElement('nav'); bar.className = 'bottom-bar'; bar.setAttribute('aria-label','Primary');
   for (const [label,href] of [['Home','index.html'],['Rooms','rooms.html'],['Overview','decided.html'],...(app ? [['Ask','ask.html']] : []),['More',null]]) {
