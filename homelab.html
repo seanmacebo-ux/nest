@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6C4CF5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Nest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Homelab · The Nest</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20261114c">
+<style>
+  .lt { width: 100%; border-collapse: collapse; margin: 11px 0 0; font-size: 13px; }
+  .lt th { font-family: "JetBrains Mono", monospace; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .lt td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .lt tr:last-child td { border-bottom: none; }
+  .lt .p { font-family: "JetBrains Mono", monospace; font-weight: 600; color: var(--car-ink); white-space: nowrap; }
+  .lt .nm { font-weight: 600; }
+  .lt .wy { color: var(--ink-soft); font-size: 12px; display: block; margin-top: 3px; line-height: 1.45; }
+  .lt tr.best td { background: var(--good-soft); }
+  .lt tr.no td { opacity: .7; }
+  .todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .todos li { display: flex; gap: 11px; align-items: flex-start; font-size: 14.5px; padding: 9px 8px; border-radius: 9px; }
+  .todos li:hover { background: var(--surface-2); }
+  .todos .box { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--accent); margin-top: 1px; }
+  .todos .txt small { display: block; color: var(--ink-soft); font-size: 12.5px; }
+  .speed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  @media (max-width: 600px) { .speed { grid-template-columns: 1fr; } }
+  .sp { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .sp .k { font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .sp .v { font-family: "Bricolage Grotesque", serif; font-weight: 600; font-size: 26px; margin-top: 4px; color: var(--home); }
+  .sp .v.bad { color: var(--red); }
+  .sp .s { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brandmark" href="index.html">🪺 The Nest</a>
+  <a class="tab" href="index.html">Plan</a>
+  <a class="tab" href="tracker.html">Tracker</a>
+  <a class="tab" href="lounge.html">Lounge</a>
+  <a class="tab" href="bedroom.html">Bedroom</a>
+  <a class="tab" href="bathroom.html">Bathroom</a>
+  <a class="tab" href="water.html">Water</a>
+  <a class="tab" href="kitchen.html">Kitchen</a>
+  <a class="tab" href="office.html">Office</a>
+  <a class="tab" href="medical.html">Medical aid</a>
+  <a class="tab" href="cars.html">Cars</a>
+  <a class="tab" href="apartments.html">Apartments</a>
+  <a class="tab" href="wifi.html">WiFi</a>
+  <a class="tab" href="homelab.html" aria-current="page">Homelab</a>
+  <a class="tab" href="recovery.html">Post-pregnancy</a>
+  <a class="tab" href="decided.html">Decided</a>
+  <a class="tab" href="findings.html">Findings</a>
+</div></nav>
+<script src="nav.js?v=20261117c"></script>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span class="dot"></span> Sean's project · researched 28 Nov · nothing bought yet</div>
+    <h1>The <em>Homelab</em>.</h1>
+    <p class="sub">A small always-on computer at home that runs your own stuff: media, ad blocking, photo backup, Home Assistant, practice servers. Budget <b>R2,500 to R5,000</b>. Prices are from SA shops (Device Shop, Wootware, Refurb Online), VAT included, before delivery, checked 28 Nov.</p>
+  </header>
+
+  <div class="sec" style="margin-top:28px"><h2>🧠 What it is, in plain words</h2></div>
+  <div class="panel">
+    <ul class="todos">
+      <li><span class="txt"><b>Mini PC</b> is a whole computer in a small box (CPU, RAM and SSD inside). It plugs into power and your router by cable. No screen needed after setup.<small>Not a RAM stick, not a drive. One box.</small></span></li>
+      <li><span class="txt"><b>DDR4 / DDR5</b> is the type of RAM (short-term memory). It's just one spec on the box, and it's the thing you upgrade for more room to run apps.</span></li>
+      <li><span class="txt"><b>SSD</b> is where files live. Most refurbs already come with one.</span></li>
+      <li><span class="txt"><b>Power:</b> about 5 to 15W, so roughly <b>R10 to R40 a month</b> in electricity.</span></li>
+    </ul>
+    <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)">What real homelab people do (Reddit, ServeTheHome, Jeff Geerling, Techno Tim): they buy a <b>used office mini PC</b> (Lenovo ThinkCentre Tiny M720q/M920q, HP EliteDesk/ProDesk Mini, Dell OptiPlex Micro), put Ubuntu Server plus Docker on it, and start with one app. They avoid big noisy rack servers and don't buy extra gear before they know what they'll use. A UPS is a later add-on, not a starter item.</p>
+  </div>
+
+  <div class="sec" style="margin-top:28px"><h2>🛒 The three buys</h2><p>All in stock when checked. Stock isn't reserved, so re-check before ordering.</p></div>
+  <div class="panel">
+    <table class="lt">
+      <thead><tr><th>Buy</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr class="best"><td><span class="nm">⭐ <a href="https://deviceshop.co.za/hp-600-g3-i3-6100t-mini/" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">HP ProDesk 600 G3 Mini ↗</a> + 16GB RAM</span><span class="wy"><b>The pick.</b> Device Shop, i3-6100T, 8GB, 256GB SSD, R2,817.50 (8 in stock, 1 year warranty). Plus <a href="https://www.wootware.co.za/arktek-16gb-1x16gb-ddr4-2666-cl17-1-2v-so-dimm-laptop-memory-akd4s16n2666.html" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">Arktek 16GB DDR4 SO-DIMM ↗</a> from Wootware, R1,539 (3 year warranty). Older i3, but plenty for this. Or start at R2,817.50 on 8GB and add RAM later.</span></td><td class="p">R4,356.50</td></tr>
+        <tr><td><span class="nm"><a href="https://deviceshop.co.za/dell-3050-i5-6500t/" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">Dell OptiPlex 3050 Micro ↗</a> + 16GB RAM</span><span class="wy">Device Shop, i5-6500T, Grade B, 8GB, 240GB SSD, R3,392.50. <b>Only 1 in stock.</b> Same RAM stick. Leaves R68 under budget, so no room for delivery.</span></td><td class="p">R4,931.50</td></tr>
+        <tr class="no"><td><span class="nm"><a href="https://refurbonline.co.za/product/dell-7060-micro-i5-16gb-256gb-w11p" target="_blank" rel="noopener noreferrer" style="color:var(--car-ink)">Dell OptiPlex 7060 Micro ↗</a></span><span class="wy">Refurb Online, i5, 16GB already inside, 256GB SSD, Windows 11 Pro, 12 month collect-and-return. Newer and simplest, but <b>R1,381 over budget</b>.</span></td><td class="p">R6,381.35</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-soft)">⚠️ <b>Not verified:</b> that the 16GB stick works in the ProDesk 600 G3 (both manuals say up to 32GB, but nobody confirmed this exact stick). Ask Device Shop first. Also confirm the power adapter is included and the BIOS is unlocked. Codex found no ready-made 16GB mini PC under R5,000 at these shops; the M720q and EliteDesk 800 G4 come to about R5,700 with only 8GB.</p>
+    <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-soft)"><b>Later, not now:</b> 1TB SATA SSD, ADATA SU650, Wootware R2,699 (would push the pick to R7,055). A UPS only if power cuts become a real problem.</p>
+  </div>
+
+  <div class="sec" style="margin-top:28px"><h2>🧩 Software, in order</h2></div>
+  <div class="panel">
+    <ul class="todos">
+      <li><span class="txt"><b>1. Ubuntu Server + Docker.</b> The usual start. Proxmox only if learning virtual machines is the actual goal.</span></li>
+      <li><span class="txt"><b>2. Jellyfin</b> (media) as the first app.</span></li>
+      <li><span class="txt"><b>3. Tailscale</b> so you can reach it from your phone anywhere, no router ports opened.</span></li>
+      <li><span class="txt"><b>4. Pi-hole</b> (ad blocking). Point only your laptop at it first.</span></li>
+      <li><span class="txt"><b>5. Later:</b> Home Assistant, Immich or Nextcloud for photos and files.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <div style="font-family:'Bricolage Grotesque',serif;font-weight:600;font-size:16px;color:var(--home-ink);margin-bottom:6px">✅ Steps, in order (tap to tick)</div>
+    <ul class="todos">
+      <li data-tick="h-decide"><span class="box"></span><span class="txt">Decide: ProDesk 600 G3 (R4,356) or something else<small>The Nest can adjust once you have a view.</small></span></li>
+      <li data-tick="h-ask"><span class="box"></span><span class="txt">Ask Device Shop: does the Arktek 16GB stick work in the 600 G3?<small>Also: power adapter included, BIOS unlocked, memory layout (1×8GB or 2×4GB), what opening it does to warranty.</small></span></li>
+      <li data-tick="h-order"><span class="box"></span><span class="txt">Order the PC (+ RAM from Wootware)<small>Delivery is extra. Keep the invoice with serial number.</small></span></li>
+      <li data-tick="h-test"><span class="box"></span><span class="txt">Saturday morning: test it before changing anything<small>Boots, shows the RAM and SSD, fan sounds normal, Ethernet works, restart once. Photo of the condition it arrived in.</small></span></li>
+      <li data-tick="h-ram"><span class="box"></span><span class="txt">Fit the RAM, check it shows 16GB<small>Shut down and unplug first. If it fails, put the old RAM back and sort compatibility before going on.</small></span></li>
+      <li data-tick="h-ubuntu"><span class="box"></span><span class="txt">Install Ubuntu Server, turn on OpenSSH, note its IP<small>Install erases the disk, which is fine on a new box. You need a screen, keyboard and USB stick for this one time.</small></span></li>
+      <li data-tick="h-ssh"><span class="box"></span><span class="txt">Connect from the laptop with SSH, update, reboot<small>Reserve its IP in the router so it never changes.</small></span></li>
+      <li data-tick="h-docker"><span class="box"></span><span class="txt">Install Docker, run hello-world, then Jellyfin<small>Play two or three test videos from the laptop browser.</small></span></li>
+      <li data-tick="h-reboot"><span class="box"></span><span class="txt">Sunday: reboot test, then make and restore a backup<small>Success = one working service, survives a reboot, a backup you have actually restored.</small></span></li>
+      <li data-tick="h-tail"><span class="box"></span><span class="txt">Add Tailscale and test from your phone on mobile data<small>Then Pi-hole if you feel like it.</small></span></li>
+    </ul>
+  </div>
+
+  <div class="foot">HOMELAB · research by Codex, 28 Nov (prices from the shops' own pages, not re-checked by The Nest) · full report in the research folder · The Nest</div>
+</div>
+
+<script src="nest.js?v=20261112c"></script>
+</body>
+</html>
